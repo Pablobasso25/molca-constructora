@@ -1,13 +1,12 @@
 import { useEffect } from 'react'
 import Lenis from '@studio-freight/lenis'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Navbar from './components/navbar/Navbar'
 import Footer from './components/footer/Footer'
 import Home from './pages/Home'
 import Constructora from './pages/Constructora'
 import Desarrollos from './pages/Desarrollos'
 import Proyectos from './pages/Proyectos'
-import Nosotros from './pages/Nosotros'
 import Contacto from './pages/Contacto'
 import ProyectoDetalle from './pages/ProyectoDetalle'
 import AdminDashboard from './pages/AdminDashboard'
@@ -44,7 +43,7 @@ export const App = () => {
             <Route path="/constructora" element={<Constructora />} />
             <Route path="/proyectos" element={<Proyectos />} />
             <Route path="/desarrollos" element={<Desarrollos />} />
-            <Route path="/nosotros" element={<Nosotros />} />
+            <Route path="/nosotros" element={<Navigate to="/#nosotros" replace />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/proyecto/:id" element={<ProyectoDetalle />} />
             <Route path="/admin/login" element={<AdminLogin />} />

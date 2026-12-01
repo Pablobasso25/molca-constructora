@@ -10,11 +10,13 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion'
-import { Mouse } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Wordmark, wordmarkLoaderSize, wordmarkFinalSize } from './Wordmark'
 const useMap = (motionValue, input, output) =>
   useTransform(motionValue, (value) => transform(value, input, output))
 const useEvents = (motionValue) => useTransform(motionValue, (opacity) => (opacity > 0.5 ? 'auto' : 'none'))
+// Oculta del todo lo que no se ve, para que el teclado no enfoque botones invisibles.
+const useVisibility = (motionValue) => useTransform(motionValue, (opacity) => (opacity > 0.01 ? 'visible' : 'hidden'))
 
 const easeInOutBezier = [0.76, 0, 0.24, 1]
 const easeOutBezier = [0.22, 1, 0.36, 1]
@@ -106,12 +108,26 @@ const BlockReveal = ({ children, ready, delay, skip }) => (
   </span>
 )
 
+// Botón de entrada: ámbar sobre azul, con pulso para invitar al clic.
+const CtaPill = ({ children, className = '' }) => (
+  <span
+    className={`inline-flex items-center gap-3 rounded-full bg-molca-accent py-1.5 pl-5 pr-1.5 font-display text-xs font-extrabold uppercase tracking-widest text-molca-dark transition duration-300 [text-shadow:none] group-hover:scale-105 group-hover:bg-white group-focus-visible:ring-4 group-focus-visible:ring-white motion-safe:animate-cta-pulse sm:gap-5 sm:py-2 sm:pl-9 sm:pr-2 sm:text-base ${className}`}
+  >
+    {children}
+    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-molca-dark text-white sm:h-12 sm:w-12">
+      <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 sm:h-6 sm:w-6" />
+    </span>
+  </span>
+)
+
 const Panel = ({ side, split, overlay, splitOpacity, detailOpacity }) => {
   const section = sections[side]
   const isLeft = side === 'left'
   const detailY = useMap(detailOpacity, [0, 1], [40, 0])
   const splitEvents = useEvents(splitOpacity)
   const detailEvents = useEvents(detailOpacity)
+  const splitVisibility = useVisibility(splitOpacity)
+  const detailVisibility = useVisibility(detailOpacity)
 
   const wrapX = useTransform(split, (position) => (isLeft ? `${position - 100}%` : `${position}%`))
   const innerX = useTransform(split, (position) => (isLeft ? `${100 - position}%` : `${-position}%`))
@@ -132,46 +148,46 @@ const Panel = ({ side, split, overlay, splitOpacity, detailOpacity }) => {
         <div className="absolute inset-0 bg-gradient-to-b from-molca-dark/70 via-molca-dark/50 to-molca-dark/70" />
 
         <motion.div
-          style={{ opacity: splitOpacity, pointerEvents: splitEvents }}
+          style={{ opacity: splitOpacity, pointerEvents: splitEvents, visibility: splitVisibility }}
           className={`absolute inset-y-0 flex w-1/2 ${isLeft ? 'left-0' : 'right-0'}`}
         >
           <Link
             to={section.to}
-            className="group flex w-full flex-col items-center justify-center px-2 text-center"
+            aria-label={`Entrar a ${section.label}`}
+            className="group flex w-full flex-col items-center justify-center px-2 text-center focus:outline-none"
           >
-            <h2 className="font-display text-[4.4vw] font-normal sm:text-[3.6vw] uppercase tracking-[0.08em] [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
+            <h2 className="font-display text-[4.2vw] font-extrabold uppercase tracking-[0.02em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.7)] sm:text-[3.9vw]">
               {section.label}
             </h2>
-            <p className="mt-4 hidden max-w-[16rem] text-[11px] font-medium uppercase tracking-[0.2em] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] sm:block">
+            <span aria-hidden className="mt-3 h-1 w-12 bg-molca-accent transition-all duration-300 group-hover:w-28 sm:mt-5" />
+            <p className="mt-5 hidden max-w-sm text-base font-semibold uppercase leading-relaxed tracking-[0.16em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.85)] sm:block lg:text-lg">
               {section.kicker}
             </p>
-            <span className="mt-8 hidden border-b border-transparent pb-1 text-[11px] font-semibold uppercase tracking-widest transition-colors group-hover:border-white sm:inline-block">
-              Entrar
-            </span>
+            <CtaPill className="mt-6 sm:mt-10">Entrar</CtaPill>
           </Link>
         </motion.div>
 
         <motion.div
-          style={{ opacity: detailOpacity, y: detailY, pointerEvents: detailEvents }}
+          style={{ opacity: detailOpacity, y: detailY, pointerEvents: detailEvents, visibility: detailVisibility }}
           className="absolute inset-0 flex items-center px-5 sm:px-8"
         >
-          <div className="mx-auto w-full max-w-7xl">
-            <p className="mb-5 text-[13px] uppercase tracking-[0.3em] text-white/60 sm:mb-8 sm:text-[16px]">
+          <div className="mx-auto w-full max-w-7xl [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]">
+            <p className="mb-4 flex items-center gap-4 text-sm font-extrabold uppercase tracking-[0.3em] text-molca-accent sm:mb-6 sm:text-xl">
+              <span aria-hidden className="h-1 w-10 bg-molca-accent" />
               {section.label}
             </p>
-            <h2 className="font-display text-[8.6vw] font-extralight uppercase leading-[1.05] tracking-wide sm:text-6xl md:text-7xl">
+            <h2 className="font-display text-[min(7.6vw,9vh,6rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.01em] text-white">
               {section.title.map((titleLine) => (
                 <span key={titleLine} className="block">
                   {titleLine}
                 </span>
               ))}
             </h2>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 sm:mt-8">{section.text}</p>
-            <Link
-              to={section.to}
-              className="mt-6 inline-flex sm:mt-8 rounded-full border border-white/40 px-7 py-3 text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-white hover:text-black"
-            >
-              {section.cta}
+            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white sm:mt-6 sm:text-xl">
+              {section.text}
+            </p>
+            <Link to={section.to} className="group mt-7 inline-block rounded-full focus:outline-none sm:mt-9">
+              <CtaPill>{section.cta}</CtaPill>
             </Link>
           </div>
         </motion.div>
@@ -186,7 +202,7 @@ export const Hero = () => {
   const { scrollYProgress: scrollProgress } = useScroll({ target: heroSectionRef, offset: ['start start', 'end end'] })
 
   // loading → moving (el logo viaja a su lugar) → done
-  const [stage, setStage] = useState(() => (introPlayed || reduce ? 'done' : 'loading'))
+  const [stage, setStage] = useState(() => (introPlayed || reduce || window.location.hash ? 'done' : 'loading'))
   const skip = useRef(stage === 'done').current
   const ready = stage !== 'loading'
   const done = stage === 'done'
@@ -291,7 +307,7 @@ export const Hero = () => {
             </div>
 
             <div>
-              <h1 className="font-display text-[7.4vw] font-normal uppercase leading-[1.04] tracking-[-0.02em] [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] md:text-[3.9vw]">
+              <h1 className="font-display text-[7.4vw] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] md:text-[3.7vw]">
                 {headline.map((headlineLine, lineIndex) => (
                   <div key={headlineLine}>
                     <BlockReveal ready={ready} skip={skip} delay={0.75 + lineIndex * 0.14}>
@@ -301,11 +317,11 @@ export const Hero = () => {
                 ))}
               </h1>
               <motion.div {...rise(1.3)} className="mt-4 max-w-xl md:mt-8">
-                <p className="text-[13px] leading-[1.55] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.55)] sm:text-[15px] sm:leading-[1.7] md:text-[16px]">
+                <p className="text-sm font-medium leading-[1.55] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.7)] sm:text-[17px] sm:leading-[1.65] md:text-lg">
                   {intro}
                 </p>
-                <p className="mt-3 flex sm:mt-6 items-center gap-4 text-xs font-semibold uppercase tracking-[0.3em] text-white/85 md:text-[14px]">
-                  <span aria-hidden className="h-px w-8 bg-white/60" />
+                <p className="mt-3 flex sm:mt-6 items-center gap-4 text-xs font-extrabold uppercase tracking-[0.3em] text-white md:text-base">
+                  <span aria-hidden className="h-1 w-8 bg-molca-accent" />
                   Salta, Argentina
                 </p>
               </motion.div>
@@ -323,17 +339,17 @@ export const Hero = () => {
 
           <div className="grid grid-cols-12 gap-x-6 gap-y-4 pt-4 md:pt-5">
             <motion.div {...rise(1.4)} className="col-span-12">
-              <p className="mb-3 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:text-[11px] md:mb-5">
+              <p className="mb-3 text-center text-[11px] font-extrabold uppercase tracking-[0.3em] text-white sm:text-sm md:mb-4">
                 Nuestra trayectoria
               </p>
               <dl className="grid grid-cols-3 divide-x divide-white/25 text-center">
                 {trayectoria.map((stat) => (
                   <div key={stat.label} className="px-1 sm:px-2 md:px-6">
                     <dt className="sr-only">{stat.label}</dt>
-                    <dd className="font-display text-[6.8vw] font-extralight leading-none tracking-wide sm:text-5xl md:text-6xl">
+                    <dd className="font-display text-[6.8vw] font-extrabold leading-none sm:text-5xl md:text-6xl">
                       {stat.value}
                     </dd>
-                    <p aria-hidden className="mt-2 text-[9px] uppercase leading-tight tracking-wider sm:text-[10px] sm:tracking-widest text-white/70 md:text-[11px]">
+                    <p aria-hidden className="mt-2 text-[10px] font-semibold uppercase leading-tight tracking-wider text-white sm:text-xs sm:tracking-widest md:text-[13px]">
                       {stat.label}
                     </p>
                   </div>
@@ -352,9 +368,9 @@ export const Hero = () => {
             { label: 'Desarrollos', fill: fill2 },
           ].map((progressBar) => (
             <div key={progressBar.label}>
-              <p className="mb-2 text-[10px] uppercase tracking-widest text-white/60">{progressBar.label}</p>
-              <div className="h-px w-full bg-white/20">
-                <motion.div style={{ scaleX: progressBar.fill }} className="h-px origin-left bg-white" />
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-white">{progressBar.label}</p>
+              <div className="h-1 w-full bg-white/25">
+                <motion.div style={{ scaleX: progressBar.fill }} className="h-1 origin-left bg-molca-accent" />
               </div>
             </div>
           ))}
