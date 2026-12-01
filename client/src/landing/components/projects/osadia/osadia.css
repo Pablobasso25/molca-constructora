@@ -1,0 +1,111 @@
+/* =========================================
+   TEMA PROYECTO OSADÍA (Colores e identidad)
+   Para cambiar colores: editar SOLO este archivo.
+========================================= */
+.theme-osadia .pin-dot { background-color: #1D6E68 !important; }
+
+/* Logo de Osadía un poco más chico que el resto en la grilla */
+.project-card.theme-osadia .card-logo {
+  width: 30%;
+  /* max-height: 150px; */
+}
+
+.theme-osadia {
+  background-color: #eae8e3 !important;
+}
+
+.theme-osadia .back-btn,
+.theme-osadia .planos-title,
+.theme-osadia .point-icon svg,
+.theme-osadia .location-title {
+  color: #806F5C !important;
+}
+
+.theme-osadia .planos-tag,
+.theme-osadia .location-tag {
+  color: #ffffff !important;
+  background-color: rgba(101, 76, 52, 0.3) !important;
+  border: 1px solid rgba(101, 76, 52, 0.4) !important;
+}
+
+.theme-osadia .tab-btn.active,
+.theme-osadia .btn-brochure,
+.theme-osadia .btn-google-maps {
+  background-color: #654c34 !important;
+  color: white !important;
+  border-color: #654c34 !important;
+}
+
+.theme-osadia .btn-brochure:hover,
+.theme-osadia .btn-google-maps:hover {
+  background-color: #654c34 !important;
+}
+
+/* --- Hero del detalle --- */
+.projects-section.theme-osadia .detail-hero-content .detail-hero-title span {
+  font-size: 4rem;
+  font-weight: 800 !important;
+  color: #e3ded8 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.838);
+}
+
+/* TOQUE VERDE AZULADO PARA OSADÍA (BANNER) */
+.theme-osadia .detail-hero-overlay {
+   background: linear-gradient(135deg, rgba(28, 31, 37, 0.549) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
+}
+
+.projects-section.theme-osadia .detail-hero-content .detail-brochure-btn {
+  background: #654c34 !important;
+  border-color: #654c34 !important;
+}
+
+.projects-section.theme-osadia .detail-hero-content .detail-brochure-btn:hover {
+  background: rgb(77, 54, 29) !important;
+}
+
+.projects-section.theme-osadia .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-osadia .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-osadia .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-osadia .bottom-tabs-container .detail-tab-btn.active {
+  background: #996e3d !important;
+  color: #ffffff !important;
+  border-color: #996e3d !important;
+}
+
+/* --- Carrusel --- */
+.projects-section.theme-osadia .project-detail-carousel {
+  background-color: #806F5C; /* Verde azulado oscuro */
+}
+
+.projects-section.theme-osadia .text-dot.active { background-color: #3b3a39 !important; }
+
+/* --- Detalle: títulos de tipología y logo --- */
+.projects-section.theme-osadia .typ-title-top { color: #5B5956 }
+.projects-section.theme-osadia .typ-title-bottom { color: #5B5956}
+
+/* Logo de tipología de Osadía un poco más chico que el resto */
+.theme-osadia .typology-logo-col img {
+  height: auto;
+}
+.theme-osadia .typology-logo-col {
+ display: flex;
+ flex-direction: column;
+/*  justify-content: space-around; */
+ align-self: center;
+}
+.theme-osadia .typology-logo-col {
+ display: flex;
+ flex-direction: column;
+ align-self: last baseline;
+ gap: 45px;
+}
+
+/* --- Celulares --- */
+@media (max-width: 768px) {
+  .theme-osadia .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
+  }
+  .theme-osadia .detail-hero-overlay {
+   background: linear-gradient(135deg, rgba(28, 31, 37, 0.549) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
+}
+}

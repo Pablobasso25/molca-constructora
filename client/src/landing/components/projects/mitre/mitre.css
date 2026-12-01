@@ -1,0 +1,179 @@
+/* =========================================
+   TEMA MITRE 2695 (Colores e identidad)
+   Para cambiar colores: editar SOLO este archivo.
+========================================= */
+.theme-mitre .pin-dot { background-color: #5d4d4a !important; }
+
+.theme-mitre {
+  background-color: #eae8e3 !important;
+}
+
+.theme-mitre .back-btn,
+.theme-mitre .planos-title,
+.theme-mitre .point-icon svg,
+.theme-mitre .location-title {
+  color: #64514B!important;
+}
+
+.theme-mitre .planos-tag,
+.theme-mitre .location-tag {
+  color: #5d4d4a !important;
+  background-color: #e2dbda !important;
+}
+
+.theme-mitre .tab-btn.active,
+.theme-mitre .btn-brochure,
+.theme-mitre .btn-google-maps {
+  background-color: #5d4d4a !important;
+  color: white !important;
+  border-color: #5d4d4a !important;
+}
+
+.theme-mitre .btn-brochure:hover {
+  background-color: #463a38 !important;
+}
+
+.theme-mitre .img-overlay {
+  background: rgba(93, 77, 74, 0.7) !important;
+}
+
+.theme-mitre .planos-title span,
+.theme-mitre .mini-stat span {
+  color: #7a6a67 !important;
+}
+
+.theme-mitre .plano-img-wrapper {
+  box-shadow: 0 20px 40px rgba(93, 77, 74, 0.1) !important;
+}
+
+/* --- Hero del detalle --- */
+.projects-section.theme-mitre .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important;
+  color: #f4ebe9 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* TOQUE CAFÉ PARA EDIFICIO MITRE (BANNER) */
+.theme-mitre .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(30, 20, 18, 0.704) 40%, rgba(93, 77, 74, 0.4), rgba(0, 0, 0, 0.737) 100%);
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn {
+  background: #5d4d4a !important;
+  border-color: #5d4d4a !important;
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-brochure-btn:hover {
+  background: #463a38 !important;
+}
+
+.projects-section.theme-mitre .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-mitre .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-mitre .bottom-tabs-container .detail-tab-btn.active {
+  background: #5d4d4a !important;
+  color: #ffffff !important;
+  border-color: #5d4d4a !important;
+}
+
+.projects-section.theme-mitre .detail-hero-content .planos-tag {
+  color: #e2dbda !important;
+  border-color: rgba(226, 219, 218, 0.3);
+}
+
+/* --- Carrusel --- */
+.projects-section.theme-mitre .project-detail-carousel {
+  background-color: #2c2422; /* Café oscuro elegante */
+}
+
+.projects-section.theme-mitre .text-dot.active { background-color: #5d4d4a !important; }
+
+/* --- Detalle: títulos de tipología y botonera --- */
+.projects-section.theme-mitre .typ-title-top,
+.projects-section.theme-mitre .typ-title-bottom { color: #5d4d4a; }
+
+.projects-section.theme-mitre .tech-tab-button.active { background: #5d4d4a; box-shadow: 0 4px 10px rgba(93, 77, 74, 0.3); }
+
+/* ADAPTACIÓN PARA AXONOMETRÍA EDIFICIO MITRE */
+/* 1. Para las Tipologías individuales le damos padding específico para achicar cada una a gusto */
+.projects-section.theme-mitre .tipologia-a .tech-axo-overlay img {
+  object-fit: contain; 
+  padding: 15px; /* <-- Ajustá la axonometría de Tipología A */
+}
+
+.projects-section.theme-mitre .tipologia-b .tech-axo-overlay img {
+
+  width: 100%; /* La hacemos más ancha */
+  height: 100%;
+  /* <-- Ajustá la axonometría de Tipología B */
+}
+
+.projects-section.theme-mitre .tipologia-c .tech-axo-overlay img {
+  object-fit: contain; 
+  padding: 0px; /* <-- Ajustá la axonometría de Tipología C */
+}
+
+.projects-section.theme-mitre .tipologia-d .tech-axo-overlay img {
+  object-fit:cover; 
+  
+  padding: -30px; /* <-- Ajustá la axonometría de Tipología D */
+}
+
+.projects-section.theme-mitre .tipologia-e .tech-axo-overlay img {
+  object-fit: cover; 
+  padding: 0px; /* <-- Ajustá la axonometría de Tipología E */
+}
+
+/* 2. Para la vista General (Mitre 2695) le quitamos el padding */
+.projects-section.theme-mitre .is-general .tech-axo-overlay img {
+  object-fit: cover; /* Llena la tarjeta al 100% */
+  padding: 0px; 
+}
+
+/* --- Celulares --- */
+@media (max-width: 768px) {
+  .theme-mitre .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(20, 15, 14, 0.732) 50%, rgba(93, 77, 74, 0.3) 100%);
+  }
+
+  /* Edificio Mitre: Dropdown ancho completo en celulares */
+  .projects-section.theme-mitre .custom-dropdown-hover {
+    width: 100% !important;
+  }
+
+  /* Menú desplegable superior ocupa el 100% */
+  .projects-section.theme-mitre .custom-dropdown-hover .dropdown-options {
+    left: 0 !important;
+    right: auto !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Botonera inferior: El botón se ajusta al texto, pero su menú desplegable es ancho */
+  .projects-section.theme-mitre .bottom-tabs-container .custom-dropdown-hover,
+  .projects-section.theme-mitre .bottom-tabs-container .dropdown-selected-btn {
+    width: fit-content !important; 
+    min-width: 0 !important; /* Anula el mínimo de 220px para que abrace perfectamente al texto */
+  }
+
+  .projects-section.theme-mitre .bottom-tabs-container .custom-dropdown-hover .dropdown-options {
+    left: 50% !important;
+    right: auto !important;
+    width: 240px !important; /* Ancho fijo y compacto, idéntico al de arriba */
+    max-width: 90vw !important; /* Seguro de desbordamiento en celulares muy chicos */
+    transform: translateX(-50%) translateY(-10px) !important;
+  }
+
+  .projects-section.theme-mitre .bottom-tabs-container .custom-dropdown-hover.is-open .dropdown-options {
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  /* Centrar el texto de las opciones en el menú desplegable inferior */
+  .projects-section.theme-mitre .bottom-tabs-container .custom-dropdown-hover .dropdown-options .detail-tab-btn {
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}

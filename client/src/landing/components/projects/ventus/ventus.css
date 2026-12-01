@@ -1,0 +1,129 @@
+/* =========================================
+   TEMA DÚPLEX VENTUS (Colores e identidad)
+   Para cambiar colores: editar SOLO este archivo.
+========================================= */
+.theme-duplex .pin-dot { background-color: #5B5956 !important; }
+
+.theme-duplex {
+  background-color: #eae8e3 !important;
+}
+
+.theme-duplex .back-btn,
+.theme-duplex .planos-title,
+.theme-duplex .point-icon svg,
+.theme-duplex .location-title {
+  color: #5B5956 !important;
+}
+
+.theme-duplex .planos-tag,
+.theme-duplex .location-tag {
+  color: #5B5956 !important;
+  background-color: rgba(91, 89, 86, 0.1) !important;
+  border: 1px solid rgba(91, 89, 86, 0.2);
+}
+
+.theme-duplex .tab-btn.active,
+.theme-duplex .btn-brochure,
+.theme-duplex .btn-google-maps {
+  background-color: #5B5956 !important;
+  color: white !important;
+  border-color: #5B5956 !important;
+}
+
+.theme-duplex .btn-brochure:hover,
+.theme-duplex .btn-google-maps:hover {
+  background-color: #464442 !important;
+}
+
+/* --- Hero del detalle --- */
+.projects-section.theme-duplex .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important; /* Mismo grosor que Casas del Río */
+  color: #d1cfcd !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* TOQUE TAUPE PARA DUPLEX VENTUS (BANNER) */
+.theme-duplex .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(28, 31, 37, 0.627) 40%, rgba(91, 89, 86, 0.256), rgba(55, 53, 51, 0.925) 100%);
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn {
+  background: #5B5956 !important;
+  border-color: #5B5956 !important;
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-brochure-btn:hover {
+  background: #464442 !important;
+}
+
+.projects-section.theme-duplex .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-duplex .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-duplex .bottom-tabs-container .detail-tab-btn.active {
+  background: #5B5956 !important;
+  color: #ffffff !important;
+  border-color: #5B5956 !important;
+}
+
+.projects-section.theme-duplex .detail-hero-content .planos-tag {
+  color: #e5e4e2 !important;
+  border-color: rgba(229, 228, 226, 0.3);
+}
+
+/* --- Carrusel --- */
+.projects-section.theme-duplex .project-detail-carousel {
+  background-color: #2b2a28; /* Taupe oscuro elegante */
+}
+
+.projects-section.theme-duplex .text-dot.active { background-color: #5B5956 !important; }
+
+/* --- Detalle: títulos de tipología y botonera --- */
+.projects-section.theme-duplex .typ-title-top,
+.projects-section.theme-duplex .typ-title-bottom { color: #5B5956; }
+
+.projects-section.theme-duplex .tech-tab-button.active { background: #5B5956; box-shadow: 0 4px 10px rgba(91, 89, 86, 0.3); }
+
+/* ADAPTACIÓN PARA PLANOS VERTICALES (DÚPLEX) */
+.projects-section.theme-duplex .tech-plano-layer {
+  width: 42%; /* Más angosto para abrazar la imagen vertical sin dejar huecos vacíos */
+  height: 96%; /* Más alto para aprovechar todo el espacio vertical */
+  padding: 20px;
+}
+
+.projects-section.theme-duplex .tech-specs-wrapper {
+  width: 36%; /* La hacemos más ancha */
+  height: 55%; /* Reducimos mucho la altura para que sea formato apaisado/horizontal */
+  left: 3%; /* La ajustamos sutilmente a la izquierda para que respire */
+}
+
+.projects-section.theme-duplex .tech-axo-wrapper {
+  width: 32%; /* Un poquito más ancha para que la axonometría respire mejor */
+  height: 84%; /* Más alta, acompañando el formato del plano */
+  right: 5%; /* La empujamos hacia la izquierda para que pise la tarjeta del plano central */
+}
+
+.projects-section.theme-duplex .tech-axo-overlay img {
+  object-fit: contain; /* ¡Clave! Evita que a la axonometría alta se le ampute el techo o el piso */
+  padding: 30px; /* Le da un poco de aire interno para que no choque con los bordes */
+}
+
+/* --- Celulares --- */
+@media (max-width: 768px) {
+  .theme-duplex .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 50%, rgba(91, 89, 86, 0.3) 100%);
+  }
+  .theme-duplex .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(28, 31, 37, 0.8) 40%, rgba(91, 89, 86, 0.4), rgba(91, 89, 86, 0.6) 100%);
+  }
+}
+
+@media (max-width: 960px) {
+  .projects-section.theme-duplex .tech-plano-layer { width: 100%; height: 450px; padding: 20px; order: 1; left: 0; }
+  .projects-section.theme-duplex .tech-axo-wrapper { position: relative; right: 0; width: 100%; height: 350px; order: 3; animation: none; }
+}
+
+@media (max-width: 768px) {
+  .projects-section.theme-duplex .tech-plano-layer { height: 350px; }
+  .projects-section.theme-duplex .tech-axo-wrapper { height: 300px; }
+}

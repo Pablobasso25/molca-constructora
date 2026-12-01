@@ -1,0 +1,139 @@
+/* =========================================
+   TEMA CASAS DEL RÍO (Colores e identidad)
+   Para cambiar colores: editar SOLO este archivo.
+========================================= */
+.theme-casadelrio .pin-dot { background-color: #5D632B !important; }
+
+.theme-casadelrio {
+  background-color: #eae8e3 !important;
+}
+
+.theme-casadelrio .back-btn,
+.theme-casadelrio .planos-title,
+.theme-casadelrio .point-icon svg,
+.theme-casadelrio .location-title {
+  color: #5D632B !important;
+}
+
+.theme-casadelrio .planos-tag,
+.theme-casadelrio .location-tag {
+  color: #5D632B !important;
+  background-color:#acb9396c !important;
+}
+
+.theme-casadelrio .tab-btn.active,
+.theme-casadelrio .btn-brochure,
+.theme-casadelrio .btn-google-maps {
+  background-color: #338546 !important;
+  color: white !important;
+  border-color: #338546 !important;
+}
+
+.theme-casadelrio .btn-brochure:hover {
+  background-color: #4A4F22 !important;
+  background-color: #246132 !important; /* Nuevo verde oscuro para el hover */
+}
+
+/* --- Hero del detalle --- */
+.projects-section.theme-casadelrio .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important; /* Lo hacemos bien grueso e imponente */
+  color: #f0f5b8 !important; /* Un verde lima sólido y brillante */
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6); /* Sombra oscura para despegarlo del fondo */
+}
+
+.theme-casadelrio .detail-hero-overlay {
+  /* Gradiente verde oscuro y elegante característico del proyecto */
+  background: linear-gradient(135deg, rgba(2, 4, 0, 0.619) 50% , rgba(107, 163, 90, 0.163) , rgba(78, 157, 9, 0.245) 100%);
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn {
+  background: rgb(93, 99, 43) !important;
+  border-color: #5D632B !important;
+  background: #338546 !important;
+  border-color: #338546 !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-brochure-btn:hover {
+  background: #44481b !important;
+  background: #246132 !important; /* Nuevo verde oscuro para el hover */
+  border-color: #246132 !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-casadelrio .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-casadelrio .bottom-tabs-container .detail-tab-btn.active {
+  background: #338546 !important;
+  color: #ffffff !important;
+  border-color: #338546 !important;
+}
+
+.projects-section.theme-casadelrio .detail-hero-content .planos-tag {
+  color: #d9f99d !important;
+  border-color: rgba(217, 249, 157, 0.3);
+}
+
+/* --- Carrusel --- */
+.projects-section.theme-casadelrio .project-detail-carousel {
+  background-color: rgb(93, 99, 43) ; /* Verde oscuro elegante */
+}
+
+.projects-section.theme-casadelrio .text-dot.active { background-color: #5D632B !important; }
+
+/* --- Detalle: títulos de tipología y botonera --- */
+.projects-section.theme-casadelrio .typ-title-top,
+.projects-section.theme-casadelrio .typ-title-bottom { color: #5D632B; }
+
+.projects-section.theme-casadelrio .tech-tab-button.active { background: #338546; box-shadow: 0 4px 10px rgba(51, 133, 70, 0.4); }
+
+/* --- Celulares --- */
+@media (max-width: 768px) {
+  .theme-casadelrio .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(2, 4, 0, 0.566) 60% , rgba(107, 163, 90, 0.228) , rgba(87, 93, 81, 0.245) 100%);
+  }
+
+  /* Casas del Río: Uno debajo del otro */
+  .projects-section.theme-casadelrio .planos-tabs {
+    flex-direction: column !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 10px !important;
+  }
+  .projects-section.theme-casadelrio .planos-tabs > .detail-tab-btn {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+
+  /* Botonera inferior: El botón se ajusta al texto, pero su menú desplegable es ancho */
+  .projects-section.theme-casadelrio .bottom-tabs-container .custom-dropdown-hover,
+  .projects-section.theme-casadelrio .bottom-tabs-container .dropdown-selected-btn {
+    width: fit-content !important; 
+    min-width: 0 !important; /* Anula el mínimo de 220px para que abrace perfectamente al texto */
+  }
+
+  .projects-section.theme-casadelrio .bottom-tabs-container .custom-dropdown-hover .dropdown-options {
+    left: 50% !important;
+    right: auto !important;
+    width: 240px !important; /* Ancho fijo y compacto, idéntico al de arriba */
+    max-width: 90vw !important; /* Seguro de desbordamiento en celulares muy chicos */
+    transform: translateX(-50%) translateY(-10px) !important;
+  }
+
+  .projects-section.theme-casadelrio .bottom-tabs-container .custom-dropdown-hover.is-open .dropdown-options {
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  /* Centrar el texto de las opciones en el menú desplegable inferior */
+  .projects-section.theme-casadelrio .bottom-tabs-container .custom-dropdown-hover .dropdown-options .detail-tab-btn {
+    text-align: center !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}

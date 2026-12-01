@@ -1,0 +1,864 @@
+.planos-content-wrapper {
+  margin-bottom: 80px;
+}
+
+.planos-title {
+  font-size: 3rem;
+  letter-spacing: -2px;
+  margin-top: 10px;
+}
+
+.planos-title span {
+  font-weight: 300;
+}
+
+.planos-description {
+  font-size: 1.1rem;
+  color: #475569;
+  line-height: 1.7;
+  font-weight: 400;
+  margin-top: 20px;
+  max-width: 800px;
+}
+
+.planos-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  all: unset;
+  padding: 10px 25px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+/* --- Círculo para las letras de las tipologías --- */
+.letra-circulo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor; /* Toma el color automáticamente (blanco o gris) */
+  font-size: 1em; /* Letra un poco más grande */
+  font-weight: 700;
+  margin-left: 6px;
+  text-transform: lowercase; /* Fuerza siempre a minúscula */
+  padding-bottom: 2px; /* Ajuste visual para centrar mejor la letra */
+}
+
+.planos-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.btn-brochure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+  text-decoration: none;
+  width: auto;
+}
+
+.btn-brochure.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- Ajustes de celular para textos --- */
+@media (max-width: 768px) {
+  .align-left-desktop {
+    text-align: center !important;
+  }
+  .planos-tabs-container {
+    justify-content: center;
+  }
+  .planos-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* =========================================
+   MARCAS DE AGUA GIGANTES Y DESORDENADAS (100% ANCHO)
+========================================= */
+.planos-viewer {
+  position: relative;
+  z-index: 10; /* Elevamos toda la sección para que tenga autoridad sobre sus vecinas */
+}
+
+.molca-scatter-bg {
+  position: absolute;
+  top: -250px; /* Estiramos el contenedor hacia arriba para que invada el Hero */
+  bottom: -250px; /* Estiramos hacia abajo para que invada el padding de Ubicación */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw; /* 100% del ancho de la pantalla */
+  height: auto; /* Quitamos el 100% fijo para permitir que se estire */
+  overflow: hidden; /* Evita que si un logo se sale de la pantalla aparezca la barra de scroll */
+  pointer-events: none; /* No molesta al pasar el mouse por otras cosas */
+  z-index: -1; /* Queda detrás de los planos, pero encima de los fondos vecinos */
+}
+
+.scatter-huge {
+  position: absolute;
+  opacity: 0.05; /* Muy sutil por ser gigantes */
+  object-fit: contain;
+}
+
+/* Distribuimos 4 logos gigantes al azar por toda la sección con mucho espacio */
+.s-1 { top: 5%; left: 25%; width: 1200px; }
+.s-2 { top: 40%; right: 10%; width: 1600px; }
+.s-3 { bottom: 27%; left: -10%; width: 700px;  }
+.s-4 { bottom: 9%; right: 10%; width: 580px;  }
+.s-5 { top: 60%; left: 25%; width: 1360px;  }
+.s-6 { top: 75%; right: 40%; width: 100px;  }
+
+@media (max-width: 960px) {
+  .s-1 { width: 700px; top: 2%; left: -20%; }
+  .s-2 { width: 800px; top: 40%; right: -30%; }
+  .s-3 { width: 600px; bottom: 17%; left: -10%; }
+  .s-4 { width: 400px; bottom: 8%; right: 4%; }
+  .s-5 { width: 600px; top: 60%; left: 10%; }
+  .s-6 { width: 400px; top: 9%; right: 3%; }
+}
+
+/* =========================================
+   NUEVA SECCIÓN: ESPECIFICACIONES HORIZONTALES
+========================================= */
+.typology-specs-section {
+  width: 100vw;
+  min-height: 35vh; /* Altura regulable como pediste, se estira si hay mucho texto */
+  position: relative;
+  
+  /* transform: translateX(-50%); */
+  background-color: #c1b5b5fe; /* <-- ACÁ CAMBIÁS EL COLOR DE FONDO (Probá con #ffffff o #f1f5f9) */
+  display: flex;
+  align-items: center;
+justify-content: space-around;
+  padding: 30px ; /* Le damos un poco más de aire vertical */
+  margin-bottom: 30px; /* Y la separamos bien de la sección de planos de abajo */
+  margin-top: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.typology-specs-container {
+  max-width: 1500px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch; /* Permite que las líneas divisorias ocupen todo el alto */
+  gap: 20px; /* Reducido para dar lugar a la nueva columna */
+}
+
+/* Centrado elegante cuando se ocultan las columnas de servicios y terminaciones */
+.typology-specs-container.centered-specs {
+  justify-content: center;
+  gap: 80px;
+}
+.typology-specs-container.centered-specs .typology-content-col,
+.typology-specs-container.centered-specs .typology-sup-col {
+  flex: 0 1 auto;
+}
+
+.typology-logo-col {
+  flex: 0 0 200px; /* Ancho ajustado para 4 columnas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  
+}
+
+.typology-logo-col img {
+  width: auto;
+  max-width: 100%;
+  height: 150px; /* Altura unificada para que los logos de todos los proyectos se vean del mismo tamaño */
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Efecto de zoom al mantener el hover exclusivamente sobre el logo de los proyectos (Casas del Río, GPS, etc.) */
+.typology-logo-col img:hover {
+  transform: scale(1.15);
+}
+
+.typology-logo-placeholder {
+  width: 100%;
+  height: 150px;
+  border: 2px dashed rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.typ-title-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  align-items: start;
+  text-align: start;
+  
+}
+
+.typ-title-top {
+  color: #64748b; /* Color base, se sobreescribe abajo por tema para que coincida */
+  font-size: 1.2rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1rem para achicar, 1.5rem para agrandar) */
+  font-weight: 400;
+  align-self: start;
+ /*  margin-left: 40px; */
+}
+
+.typ-title-bottom {
+  font-size: 1.5rem; /* <-- MODIFICÁ ESTE VALOR (ej: 1.5rem para achicar, 2.5rem para agrandar) */
+  font-weight: 900;
+  line-height: 1;
+  align-self: start;
+ /*  margin-left: 40px; */
+}
+
+/* Colores dinámicos para el título según el proyecto
+   (viven en el CSS de cada proyecto) */
+
+.typ-divider {
+  width: 1px;
+  background-color: rgba(241, 237, 237, 0.889);
+  margin: 15px 0;
+}
+
+.typology-sup-col {
+  flex: 0 0 150px; /* Ancho ajustado */
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.typ-sup-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #090909;
+}
+
+.typ-sup-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.typ-sup-lbl {
+ 
+  color: #000000;
+  font-size: 1.2rem;
+  font-weight: 400;
+  
+  
+  letter-spacing: 1px;
+}
+
+.typology-content-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.typ-detalle {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.typ-specs-group {
+  flex: 1;
+  min-width: 170px; /* Permite que las columnas fluyan sin desbordar */
+}
+
+/* Ajuste de colores para los textos movidos (ahora están sobre fondo claro) */
+.typology-specs-section .tech-h5 { color: #0f172a; font-size: 14px; }
+.typology-specs-section .tech-item { color: #080808; font-size: 14px; }
+.typology-specs-section .tech-icon-detail, .typology-specs-section .tech-bullet { color: #0f172a; }
+
+@media (max-width: 960px) {
+  .typology-specs-container { flex-direction: column; gap: 30px; align-items: center; }
+  .typology-logo-col { width: 100%; flex: auto; }
+  .typ-divider { width: 100%; height: 1px; margin: 0; }
+  .typology-sup-col { width: 100%; flex: auto; align-items: center; text-align: center; }
+  .typology-specs-container { 
+    flex-direction: column; 
+    gap: 20px; 
+    align-items: center; 
+  }
+  .typology-logo-col, 
+  .typology-sup-col, 
+  .typology-content-col { 
+    width: 100%; 
+    flex: auto; 
+    align-items: center; 
+    text-align: center; 
+  }
+  .typology-specs-container.centered-specs { gap: 20px; }
+  .typ-divider { width: 80%; height: 1px; margin: 10px 0; }
+  .typ-sup-block { align-items: center; }
+  .typ-info-row { flex-direction: column; gap: 30px; }
+  .typ-title-top, .typ-title-bottom { align-self: center; margin-left: 0; }
+  .typ-specs-group { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; /* Alinea los íconos/viñetas en una línea vertical recta */
+    width: fit-content; /* Ajusta el contenedor a su contenido en vez de ocupar toda la pantalla */
+    max-width: 100%; 
+    margin: 0 auto; /* Centra el bloque completo en la pantalla del celular */
+  }
+  .typ-specs-group .tech-h5 { align-self: center; text-align: center; }
+  .tech-item { justify-content: flex-start; text-align: left; padding-left: 0; list-style-position: inside; }
+}
+
+/* =========================================
+   NUEVA SECCIÓN TÉCNICA (TECHNICAL VIEW)
+========================================= */
+.technical-view-main {
+  --cafe: #ffffff; /* Blanco para los títulos e íconos */
+  --gris: #e2e8f0; /* Gris muy clarito para los textos secundarios */
+  --bg-plano: rgba(255, 255, 255, 0.70);
+  --bg-axo: #c1b5b5fe;
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 30px 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Layout general */
+.tech-viewport {
+  position: relative;
+  width: 100vw;
+  max-width: 100%; /* Aprovecha todo el ancho del contenedor padre */
+  height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Especificaciones (Izquierda) */
+.tech-specs-wrapper {
+  position: absolute;
+  right: 30px;
+  left: 0; /* Anclado al borde izquierdo del contenedor */
+  width: 40%;
+  min-width: 300px; /* Ajustamos el mínimo para que no se encoja demasiado */
+  height: auto; /* Y la hacemos un poco más baja para acentuar la forma rectangular */
+  z-index: 10;
+  object-fit: contain;
+  animation: tech-floating 6s ease-in-out infinite; /* Misma animación que la axonometría */
+}
+
+.tech-specs-overlay {
+  width: 100%;
+  height: 100%;
+  background: transparent; /* Eliminamos el contenedor azul */
+  border-radius: 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.349);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.tech-specs-overlay:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tech-specs-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Probá cambiar la palabra 'cover' por 'contain' si querés que la foto se vea 100% entera */
+  object-position: center; /* Asegura que el foco esté siempre en el medio */
+  transform: translateZ(0); /* Fuerza aceleración por hardware en Safari */
+  -webkit-transform: translateZ(0);
+}
+
+.tech-h5 {
+  color: var(--cafe);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.tech-item {
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--gris);
+  margin-bottom: 8px;
+  font-weight: 400;
+  line-height: 1.4;
+
+    
+}
+
+.tech-icon-detail {
+  color: var(--cafe);
+  display: flex;
+  align-items: center;
+}
+
+.tech-bullet {
+  color: var(--cafe);
+  font-weight: bold;
+}
+
+/* Plano Central */
+.tech-plano-layer {
+  position: relative;
+  width: 60%; /* Lo ensanchamos para que sea el protagonista absoluto */
+  height: 90%; /* Le damos una altura definida para que no desborde hacia abajo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left: 0;
+  background: var(--bg-plano);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255,255,255,0.4);
+  z-index: 1;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.tech-plano-layer:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tech-plano-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-plano-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Evita que la imagen pierda su proporción */
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Axonometría (Derecha) */
+.tech-axo-wrapper {
+  position: absolute;
+  right: 0; /* Anclado al borde derecho del contenedor */
+  width: 32%; /* Reducimos el ancho para liberar el centro */
+  height: 75%;
+  z-index: 10;
+  animation: tech-floating 6s ease-in-out infinite;
+}
+
+@keyframes tech-floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.tech-axo-overlay {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-axo);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.349);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.tech-axo-overlay:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tech-axo-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Llena el 100% de la tarjeta eliminando espacios a los lados */
+  object-position: center; /* Mantiene el centro de la imagen siempre enfocado */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.clickable-img {
+  cursor: zoom-in;
+  transition: opacity 0.3s ease;
+}
+
+.clickable-img:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   ADAPTACIONES POR PROYECTO (viven en el CSS de cada proyecto)
+========================================= */
+
+/* Responsive */
+@media (max-width: 1200px) {
+  /* Ajuste para notebooks medianas o tablets horizontales */
+  .tech-specs-wrapper { width: 34%; height: 65%; left: 1%; }
+  .tech-axo-wrapper { width: 34%; height: 65%; right: 1%; }
+  .tech-plano-layer { width: 65%; height: 85%; }
+  .tech-specs-overlay { padding: 0px; }
+  .tech-info-grid { gap: 15px; }
+  .tech-h5 { margin-bottom: 10px; }
+}
+
+@media (max-width: 960px) {
+  .tech-viewport { height: auto; flex-direction: column; gap: 25px; }
+  
+  .tech-plano-layer { width: 100%; height: 450px; padding: 20px; order: 1; left: 0; }
+  
+  .tech-specs-wrapper { position: relative; left: 0; width: 100%; height: auto; order: 2; animation: none; }
+  .tech-specs-overlay { padding: 0px; }
+  .tech-info-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-around; gap: 15px; }
+  
+  .tech-axo-wrapper { position: relative; right: 0; width: 100%; height: 350px; order: 3; animation: none; }
+}
+
+/* Ajustes extra para que en celulares más chicos no queden tan altas */
+@media (max-width: 768px) {
+  .tech-plano-layer { height: 350px; }
+  
+  .tech-axo-wrapper { height: 300px; }
+  
+  .tech-info-grid { flex-direction: column; } /* Apila las listas para que no se aprieten */
+}
+  
+/* =========================================
+   BOTONERA DE PLANTAS (DEBAJO DEL VISOR TÉCNICO PARA TIPOLOGÍA A)
+========================================= */
+.tech-tabs-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  background: rgba(148, 147, 147, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.tech-tab-button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tech-tab-button:hover:not(.active) {
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+}
+
+.tech-tab-button:active {
+  transform: scale(0.95);
+}
+
+.tech-tab-button.active {
+  background: #338546;
+  color: white;
+  box-shadow: 0 4px 10px rgba(51, 133, 70, 0.4);
+}
+
+/* Colores dinámicos según el proyecto (viven en el CSS de cada proyecto) */
+
+/* Contenedor Superior para Botoneras (Plantas y Tipologías) */
+.top-tabs-wrapper {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 20;
+}
+
+/* =========================================
+   BOTONERA DE TIPOLOGÍAS (AHORA SUPERIOR)
+========================================= */
+.bottom-tabs-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  gap: 20px;
+  z-index: 20;
+}
+
+.bottom-tabs-container .detail-tab-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border: none !important;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.bottom-tabs-container .detail-tab-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.bottom-tabs-container .detail-tab-btn.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Ajuste de dropdown options para que se vea bien sobre fondo oscuro y abra hacia ABAJO */
+.bottom-tabs-container .dropdown-options {
+  top: calc(100% + 10px) !important;
+  bottom: auto !important;
+  transform: translateY(-10px) !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  max-height: 45vh; /* Límite de altura para que nunca exceda el tamaño de la pantalla */
+  overflow-y: auto; /* Agrega scroll si las opciones superan la altura */
+}
+
+/* Estilos para que la barrita de scroll del menú sea invisible casi y muy elegante */
+.bottom-tabs-container .dropdown-options::-webkit-scrollbar {
+  width: 5px;
+}
+.bottom-tabs-container .dropdown-options::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+@media (hover: hover) {
+  .bottom-tabs-container .custom-dropdown-hover:hover .dropdown-options {
+    transform: translateY(0) !important;
+  }
+}
+
+.bottom-tabs-container .custom-dropdown-hover.is-open .dropdown-options {
+  transform: translateY(0) !important;
+}
+
+.bottom-tabs-container .dropdown-options .detail-tab-btn {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.bottom-tabs-container .dropdown-options .detail-tab-btn:hover,
+.bottom-tabs-container .dropdown-options .detail-tab-btn.active {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Tooltip de Disponible / Vendida para la botonera inferior */
+.bottom-tabs-container .detail-tab-btn::after {
+  content: attr(data-status);
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.bottom-tabs-container .detail-tab-btn.is-sold::after { background: #dc2626; color: white; }
+.bottom-tabs-container .detail-tab-btn.is-available::after { background: #10b981; color: white; }
+.bottom-tabs-container .detail-tab-btn:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 768px) { .bottom-tabs-container .detail-tab-btn::after { display: none; } }
+
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Asegura que cubra la navbar y todo lo demás */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10000;
+  transition: transform 0.3s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.2);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: white;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10000;
+  transition: all 0.3s ease;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-nav.prev { left: 30px; }
+.lightbox-nav.next { right: 30px; }
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .lightbox-nav { width: 40px; height: 40px; }
+  .lightbox-nav.prev { left: 10px; }
+  .lightbox-nav.next { right: 10px; }
+  .lightbox-close { top: 15px; right: 15px; }
+
+  .bottom-tabs-title {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  /* === Ajustes de tamaño para botonera inferior en carrusel === */
+  .top-tabs-wrapper {
+    bottom: 20px; /* Lo bajamos un poco para ganar espacio visual de la foto */
+    padding: 0 15px;
+  }
+
+  .bottom-tabs-container {
+    width: fit-content; /* Se adapta a la tipografía en celular */
+    padding: 8px 12px; /* Reducimos el colchón de vidrio */
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+
+  .bottom-tabs-container .detail-tab-btn {
+    padding: 10px 15px !important;
+    font-size: 0.8rem !important; /* Letra más chica para que todo entre cómodo */
+  }
+
+  /* === AJUSTES DE BOTONERAS (TABS) EN CELULARES ===
+     (los ajustes por proyecto viven en el CSS de cada proyecto) */
+}

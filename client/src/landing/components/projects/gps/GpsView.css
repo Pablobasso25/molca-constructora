@@ -1,0 +1,855 @@
+/* GPS INDUSTRIAL DESIGN - BRUTALIST & FULL WIDTH */
+.theme-gps {
+  --gps-red: #E35336;
+  --gps-red2: #c2432a;
+  --gps-dark: #1A1A1A;
+  --gps-bg-content: #2B2B2B;
+  --gps-white: #ffffff;
+  background-color: #000 !important;
+}
+
+.gps-master-container {
+  width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  color: white;
+}
+
+/* --- SECCIÓN HERO --- */
+.gps-hero-full {
+  height: 80vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 10%;
+  background-size: cover;
+  background-position: center;
+}
+
+.gps-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 60%);
+}
+
+.gps-hero-content {
+  position: relative;
+  z-index: 5;
+}
+
+/* --- SECCIÓN CARACTERÍSTICAS (02) --- */
+.gps-chars-section {
+  padding: 100px 10%;
+  background: var(--gps-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.gps-header-num {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.gps-header-num span {
+  color: var(--gps-red);
+  font-size: 2rem;
+  font-weight: 900;
+  border-right: 2px solid var(--gps-red);
+  padding-right: 20px;
+}
+
+.gps-header-num h2 {
+  font-size: 3rem;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.gps-chars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+}
+
+.gps-char-card {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  border: 0.5px solid #222;
+}
+
+.gps-char-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gps-char-info {
+  padding: 30px;
+  background: var(--gps-bg-content);
+  height: 100%;
+}
+
+.gps-char-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.gps-char-info p {
+  font-size: 0.9rem;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+/* --- SECCIÓN ETAPAS (04) --- */
+.gps-etapas-row {
+  display: flex;
+  position: relative;
+  min-height: 700px;
+  background-color: var(--gps-dark);
+}
+
+.gps-etapas-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* Capa oscura para resaltar el texto */
+  z-index: 0; /* Por debajo de los textos y la marca de agua */
+}
+
+.gps-etapas-left {
+  flex: 1;
+  padding: 60px 10%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.gps-etapas-right {
+  flex: 1;
+  padding: 60px 10%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+ 
+}
+
+.gps-etapas-list {
+  
+  list-style: none;
+  margin-top: 40px;
+  padding: 0;
+}
+
+.gps-etapa-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.gps-etapa-item.right-aligned {
+  display: flex;
+
+  justify-content: space-between;
+  text-align: left;
+}
+
+.gps-etapa-label-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Mantenemos el espacio entre el número y el texto */
+  text-align: left;
+  flex: 1;
+}
+
+.gps-etapa-num {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.gps-etapa-icon {
+  height: 55px; /* Aumentamos el tamaño para que el logo se aprecie mejor */
+  width: auto;
+  max-width: 120px; /* Evita que desborde si el logo es muy ancho */
+  object-fit: contain;
+  /* Eliminamos el filter y opacity para que respete los colores originales de la imagen */
+}
+
+.gps-etapas-footer {
+  margin-top: 10px;
+  color: #e6e6e6;
+  font-size: 1.2rem; /* <-- ACÁ MANEJÁS EL TAMAÑO EN PC */
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.gps-etapas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 12px 24px;
+  background-color: transparent;
+  border: 1px solid var(--gps-red);
+  color: var(--gps-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gps-etapas-btn:hover {
+  background-color: var(--gps-red);
+  border-color: var(--gps-red);
+}
+
+.mobile-only-bg-btn {
+  display: none; /* Oculto en PC por defecto */
+}
+
+/* --- SECCIONES DE TIPOLOGÍA (G / P / S) --- */
+.gps-typo-block {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gps-typo-top {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+.gps-typo-letter-box {
+  width: 30%;
+  background: var(--gps-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-massive-letter {
+  font-size: 20rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.2);
+}
+
+.gps-typo-desc-box {
+  flex: 1;
+  background: white;
+  color: black;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gps-typo-bottom {
+  height: 300px;
+  background: #333;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+}
+
+.gps-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gps-table th {
+  color: var(--gps-red);
+  text-align: left;
+  border-bottom: 1px solid #555;
+  padding: 10px;
+}
+
+.gps-table td {
+  padding: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .gps-chars-grid { grid-template-columns: repeat(2, 1fr); }
+  .gps-typo-top { flex-direction: column; }
+  .gps-typo-letter-box { width: 100%; height: 200px; }
+}
+
+/* =========================================
+   ESTILOS DE UBICACIÓN PARA GPS (ESTÁNDAR)
+========================================= */
+.gps-master-container .location-section {
+  background-color: var(--gps-dark) !important;
+}
+.gps-master-container .location-title,
+.gps-master-container .location-title span {
+  color: var(--gps-white) !important;
+}
+.gps-master-container .location-description {
+  color: #aaa !important;
+}
+.gps-master-container .location-tag {
+  color: var(--gps-white) !important;
+  background-color: var(--gps-red) !important;
+  border: none !important;
+}
+.gps-master-container .point-card {
+  background: var(--gps-bg-content) !important;
+  border: 1px solid #333 !important;
+}
+.gps-master-container .point-icon {
+  color: var(--gps-red) !important;
+}
+.gps-master-container .point-text h4 {
+  color: var(--gps-white) !important;
+}
+.gps-master-container .point-text span {
+  color: #888 !important;
+}
+.gps-master-container .btn-google-maps {
+  background-color: var(--gps-red) !important;
+  color: var(--gps-white) !important;
+  border-color: var(--gps-red) !important;
+}
+.gps-master-container .btn-google-maps:hover {
+  background-color: var(--gps-red2) !important;
+}
+
+/* Inyectamos el iframe interactivo sobre la imagen estática */
+.gps-master-container .map-frame {
+  position: relative;
+}
+.gps-master-container .static-map-image {
+  opacity: 0 !important; /* Oculta la imagen pero mantiene sus proporciones */
+}
+
+/* =========================================
+   AJUSTE DE MÁRGENES PARA EL HERO GPS
+========================================= */
+.gps-master-container .detail-hero-banner {
+  margin-top: 0 !important;
+}
+
+/* =========================================
+   SECCIÓN RESUMEN / STATS (CARDS PEQUEÑAS)
+========================================= */
+.gps-resumen-section {
+  position: relative;
+  width: 100%;
+  min-height: 700px; /* <--- ACÁ CAMBIÁS LA ALTURA DE LA IMAGEN (ej: 600px, 70vh, etc) */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 50px 5%;
+}
+
+.gps-resumen-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20,20,20,0.95) 0%, rgba(20,20,20,0.2) 100%);
+  z-index: 1;
+}
+
+.gps-resumen-cards-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.gps-resumen-card {
+  background: rgba(60, 60, 60, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 15px 20px;
+ 
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 280px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.gps-resumen-card-icon {
+  flex: 0 0 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-resumen-card-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.gps-resumen-card-content { display: flex; flex-direction: column; gap: 5px; }
+.gps-rs-header { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.gps-rs-title { font-size: 2rem; font-weight: 900; line-height: 1; color: #ffffff; }
+.gps-rs-subtitle { font-size: 0.85rem; font-weight: 600; color: #d1d1d1; text-transform: uppercase; }
+
+.gps-resumen-specs {
+  display: flex; flex-direction: column; gap: 2px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 6px; margin-top: 2px;
+}
+
+.gps-resumen-spec { display: flex; align-items: baseline; gap: 6px; }
+.gps-rs-lbl { font-size: 0.65rem; color: var(--gps-red2); font-weight: 900; letter-spacing: 0.5px; }
+.gps-rs-val { font-size: 0.85rem; font-weight: 700; color: white; }
+.gps-rs-val small { font-size: 0.7rem; color: #aaa; margin-left: 2px;}
+
+/* =========================================
+   RESPONSIVE CELULARES Y TABLETS (GPS ETAPAS Y RESUMEN)
+========================================= */
+@media (max-width: 960px) {
+  /* Ajustes Etapas para no estirar el fondo */
+  .gps-etapas-row {
+    flex-direction: column;
+    min-height: auto;
+    padding: 60px 0; 
+    background-color: #1a1a1a;
+    background-image: none !important; /* Desactivamos la imagen en celular */
+  }
+  .gps-etapas-overlay {
+    display: block; /* Mantenemos la capa oscura en celulares para que siga resaltando la letra */
+  }
+  .gps-etapas-left, 
+  .gps-etapas-right {
+    padding: 10px 5%;
+    width: 100%;
+  }
+  .gps-header-num {
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 15px !important;
+  }
+  .gps-etapas-list {
+    width: 100%;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gps-etapa-item {
+    margin-bottom: 15px;
+    font-size: 0.95rem; /* Achicamos un poco la letra para que entre la frase larga */
+  }
+  .gps-etapa-label-group {
+    gap: 12px; /* Juntamos un poco más el número con el texto */
+    text-align: left; /* Si el texto baja de renglón, queda prolijo a la izquierda */
+    line-height: 1.3;
+  }
+  .gps-etapa-item.right-aligned {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px; /* Le damos un ancho máximo para que no se estire en tablets */
+  }
+  .gps-etapas-footer {
+    text-align: start;
+    margin: 10px auto 20px auto;
+    font-size: 1rem; /* Tamaño corregido para celular */
+    max-width: 90%;
+  }
+  .gps-etapas-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .mobile-only-bg-btn {
+    display: inline-flex; /* Lo mostramos exclusivamente en celulares */
+  }
+
+  /* Ajustes Resumen para no estirar el fondo */
+  .gps-resumen-section {
+    min-height: auto;
+    padding: 40px 5%;
+  }
+  .gps-resumen-card {
+    min-width: 45%;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .gps-resumen-card {
+    min-width: 100%; /* 1 tarjeta por fila en celulares pequeños */
+  }
+}
+
+/* =========================================
+   NUEVAS 3 CARDS INFERIORES
+========================================= */
+.gps-bottom-cards-section {
+  padding: 80px 10%;
+  background-color: var(--gps-dark); /* Fondo oscuro elegante que resalta las tarjetas */
+}
+
+.gps-bottom-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  perspective: 1000px; /* Otorga profundidad al efecto Flip 3D */
+}
+
+.gps-bottom-card {
+  position: relative;
+  height: 400px;
+  perspective: 1000px; /* Da la profundidad para que el giro se vea en 3D */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.gps-bottom-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Efecto hover en PC y al hacer Tap en celulares */
+.gps-bottom-card:hover .gps-bottom-card-inner,
+.gps-bottom-card:active .gps-bottom-card-inner {
+  transform: rotateY(180deg);
+}
+
+.gps-bottom-card-front,
+.gps-bottom-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  overflow: hidden; /* Evita que la imagen se salga del marco al hacer zoom */
+}
+
+.gps-bottom-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gps-bottom-card:hover .gps-bottom-card-front img {
+  transform: scale(1.05);
+}
+
+.gps-bottom-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+}
+
+.gps-bottom-card-back {
+  transform: rotateY(180deg); /* El dorso nace volteado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  transform-style: preserve-3d; /* Le dice al navegador que respete las profundidades */
+}
+
+.gps-bottom-card-back img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) blur(4px); /* Aumentamos de 0.2 a 0.4 para que se note más la foto */
+  z-index: 0;
+  transform: translateZ(-1px); /* Empuja la foto hacia el fondo */
+}
+
+.gps-bottom-card-back p {
+  position: relative;
+  z-index: 10;
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  transform: translateZ(30px); /* Empuja el texto hacia adelante para que no lo tapen */
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+.gps-bottom-card-title {
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gps-bottom-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gps-red); /* Toque de color institucional */
+}
+
+@media (max-width: 960px) {
+  .gps-bottom-cards-section {
+    padding: 60px 5%;
+  }
+  .gps-bottom-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .gps-bottom-card-title {
+    font-size: 1.1rem;
+  }
+  .gps-bottom-card-back p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   BLOQUES THEME-GPS (extraídos de Projects.css)
+========================================= */
+
+/* Color del título en GPS */
+.projects-section.theme-gps .detail-hero-content .detail-hero-title span {
+  font-size: 5rem;
+  font-weight: 800 !important;
+  color: #e4e4e7 !important;
+  text-shadow: 4px 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* TOQUE ROJO/GRIS PARA GPS (BANNER) */
+.theme-gps .detail-hero-overlay {
+  background: linear-gradient(135deg, rgba(39, 39, 42, 0.559) 20%, rgba(39, 39, 42, 0.3) 100%);
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-brochure-btn {
+  background: #E35336 !important;
+  border-color: #E35336 !important;
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-brochure-btn:hover {
+  background: #c2432a !important; /* Un terracota un poco más oscuro al pasar el mouse */
+}
+
+.projects-section.theme-gps .detail-hero-content .detail-tab-btn:hover,
+.projects-section.theme-gps .detail-hero-content .detail-tab-btn.active,
+.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn:hover,
+.projects-section.theme-gps .bottom-tabs-container .detail-tab-btn.active {
+  background: #E35336 !important;
+  color: #ffffff !important;
+  border-color: #E35336 !important;
+}
+
+/* Carrusel */
+.projects-section.theme-gps .project-detail-carousel {
+  background-color: #1a1a1a; /* Gris muy oscuro casi negro */
+}
+
+/* Tarjeta de stats del hero empujada al borde derecho (textos largos) */
+.projects-section.theme-gps .project-info-card-overlay {
+  right: 40px;
+}
+
+@media (max-width: 768px) {
+  .theme-gps .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(20, 20, 23, 0.646) 50%, rgba(20, 20, 23, 0.4) 100%);
+  }
+}
+
+/* =========================================
+   GALERÍA DE CARACTERÍSTICAS GPS (BENTO GRID)
+========================================= */
+.gps-features-section {
+  width: 100%;
+  background-color: var(--gps-dark);
+ 
+  padding: 80px; /* Ajustamos el padding al 5% para que el contenido ocupe el 90% */
+  z-index: 20;
+  position: relative;
+}
+
+.gps-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 320px);
+  grid-template-rows: repeat(2, 400px); /* Aumentamos la altura de las filas para hacer las fotos más imponentes */
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  max-width: 1800px; /* Ampliamos el tope máximo para pantallas muy grandes */
+  margin: 0 auto;
+}
+
+.gps-feature-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px; /* Bordes redondeados modernos */
+  border-radius: 0; /* Bordes totalmente rectos, estilo industrial/brutalista */
+  background: #000;
+  cursor: default;
+}
+
+/* 1. Ecosistema (Grande horizontal) */
+.gps-feature-card:nth-child(1) {
+  grid-area: 1 / 1 / 2 / 3;
+}
+
+/* 2. Paseo Comercial (Vertical alta) */
+/* 2. Paseo Comercial (Grande horizontal abajo) */
+.gps-feature-card:nth-child(2) {
+  grid-area: 1 / 3 / 3 / 4;
+  grid-area: 2 / 1 / 3 / 3;
+}
+
+/* 3. Seguridad (Cuadrada) */
+/* 3. Seguridad (Cuadrada arriba a la derecha) */
+.gps-feature-card:nth-child(3) {
+  grid-area: 2 / 1 / 3 / 2;
+  grid-area: 1 / 3 / 2 / 4;
+}
+
+/* 4. Funcionalidad (Cuadrada) */
+/* 4. Funcionalidad (Cuadrada abajo a la derecha) */
+.gps-feature-card:nth-child(4) {
+  grid-area: 2 / 2 / 3 / 3;
+  grid-area: 2 / 3 / 3 / 4;
+}
+
+.gps-feature-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gps-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.6s ease;
+}
+
+.gps-feature-card:hover .gps-feature-image img {
+  filter: brightness(0.4) blur(4px); /* Oscurece y desenfoca sutilmente */
+}
+
+.gps-feature-text {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 40%, transparent 100%);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.gps-feature-text h4 {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.8); /* Sombra más fuerte para contrastar la foto */
+}
+
+.gps-feature-text p {
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  max-height: 0; /* Oculto por defecto */
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease, opacity 0.6s ease, margin-top 0.6s ease;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+.gps-feature-card:hover .gps-feature-text p {
+  max-height: 250px; /* Le da lugar para que aparezca */
+  opacity: 1;
+  margin-top: 15px; /* Lo separa del título al aparecer */
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .gps-features-section {
+    padding: 60px 5%;
+  }
+  .gps-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  
+  /* En tablets, 2 arriba y 2 abajo */
+  .gps-feature-card:nth-child(1) { grid-area: 1 / 1 / 2 / 3; height: 300px; }
+  .gps-feature-card:nth-child(2) { grid-area: 2 / 1 / 3 / 2; height: 300px; }
+  .gps-feature-card:nth-child(3) { grid-area: 2 / 2 / 3 / 3; height: 300px; }
+  .gps-feature-card:nth-child(4) { grid-area: 3 / 1 / 4 / 3; height: 300px; }
+  /* En tablets adaptamos para que acompañe la nueva jerarquía */
+  .gps-feature-card:nth-child(1) { grid-area: 1 / 1 / 2 / 3; height: 300px; } /* Ecosistema (Ancha) */
+  .gps-feature-card:nth-child(2) { grid-area: 2 / 1 / 3 / 3; height: 300px; } /* Paseo Comercial (Ancha) */
+  .gps-feature-card:nth-child(3) { grid-area: 3 / 1 / 4 / 2; height: 300px; } /* Seguridad (Mitad) */
+  .gps-feature-card:nth-child(4) { grid-area: 3 / 2 / 4 / 3; height: 300px; } /* Funcionalidad (Mitad) */
+}
+
+@media (max-width: 768px) {
+  .gps-features-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  /* En celulares, todo apilado */
+  .gps-feature-card:nth-child(1),
+  .gps-feature-card:nth-child(2),
+  .gps-feature-card:nth-child(3),
+  .gps-feature-card:nth-child(4) {
+    grid-area: auto; /* Resetea el grid-area */
+    height: 250px;
+    height: 300px; /* Más altura también en celulares */
+  }
+  .gps-feature-text h4 {
+    font-size: 1.2rem;
+  }
+}

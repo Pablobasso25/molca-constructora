@@ -1,0 +1,1285 @@
+.projects-section {
+  padding: 100px 0;
+  background-color: #ffffff; /* Fondo blanco */
+  min-height: 100vh;
+  transition: background-color 0.5s ease;
+  position: relative;
+}
+
+/* Marca de agua para la sección de proyectos en el Home */
+.projects-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/molca_iso1.png');
+  background-repeat: repeat;
+  background-size: 60px;
+  opacity: 0.02; /* Bajamos la opacidad para que sea mucho más sutil y el fondo se vea más blanco */
+  filter: brightness(0); /* Oscurece la marca de agua para que contraste contra el fondo blanco */
+  pointer-events: none;
+  z-index: 0;
+}
+
+.projects-section.is-viewing-details {
+  padding-top: 60px;
+  padding-bottom: 0;
+}
+
+/* Ocultamos la marca de agua cuando entramos al detalle de un proyecto */
+.projects-section.is-viewing-details::before {
+  display: none;
+}
+
+.projects-container {
+  width: 100vw;
+  max-width: 100%; /* Utiliza el 94% del ancho de la pantalla */
+  margin: 0 auto;
+  padding: 0 60px; /* Más padding lateral para resguardar las flechas */
+  position: relative;
+  z-index: 1; /* Asegura que el contenido quede por encima de la marca de agua */
+}
+
+.projects-section.is-viewing-details .projects-container {
+  max-width: 1300px; /* Mantiene la vista de detalles contenida y elegante */
+  padding: 0 40px;
+}
+
+.projects-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.projects-header .subtitle {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #64748b; /* Gris oscuro para contrastar con fondo blanco */
+  font-weight: 700;
+}
+
+.projects-header .title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: #0f172a; /* Título oscuro */
+  margin-top: 0; /* Eliminamos el margen superior que lo empujaba hacia abajo */
+  letter-spacing: -2px;
+}
+
+.projects-header .title span {
+  color: #94a3b8; /* Gris medio para el span */
+  font-weight: 400;
+}
+
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap; /* Permite que las tarjetas bajen a la siguiente línea si no caben */
+  justify-content: space-between; /* Distribuye las tarjetas a lo ancho de la pantalla */
+  gap: 40px; /* Separación pareja entre ellas */
+  padding-bottom: 20px; /* Evita que la sombra de las tarjetas se corte */
+  width: 100%;
+}
+
+.project-card {
+  position: relative;
+  flex: 1 1 380px; /* Permite que las tarjetas crezcan para cubrir el espacio vacío */
+  max-width: 500px; /* Límite para que no se estiren demasiado en pantallas gigantes */
+  height: 550px;
+  border-radius: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* NUEVOS PROYECTOS (Osadía + GS01): mitad de ancho, mismo alto que el estrella */
+.projects-grid.half-grid .project-card {
+  flex: 1 1 calc(50% - 20px);
+  max-width: calc(50% - 20px);
+  height: 340px;
+}
+
+/* Logo de las cards mitad: aparece a la derecha al hacer hover (estilo GPS),
+   sin agrandarse fuera del recuadro */
+.projects-grid.half-grid .half-card-logo {
+  position: absolute;
+  top: 50%;
+  right: 20%;
+  transform: translateY(-50%) scale(0.9);
+  z-index: 5;
+  max-height: 110px;
+  max-width: 34%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.projects-grid.half-grid .project-card:hover .half-card-logo {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.2); /* Zoom sutil al mantener el hover */
+  transition: opacity 0.4s ease, transform 2s ease; /* Crecimiento suave y continuo */
+}
+
+/* Overlay estilo GPS: degradado horizontal con contenido a la izquierda */
+.projects-grid.half-grid .card-overlay {
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 50%, transparent 100%);
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.projects-grid.half-grid .card-info {
+  max-width: 55%;
+  text-align: left;
+  transform: translateY(20px);
+}
+
+.projects-grid.half-grid .card-info h3 {
+  font-size: 1.5rem;
+}
+
+/* =========================================
+   MAPAS CUADRADOS (SIN BORDER RADIUS)
+========================================= */
+.map-container,
+.map-frame,
+.static-map-image {
+  border-radius: 0 !important;
+}
+
+/* =========================================
+   PIN PERSONALIZADO PARA EL MAPA
+========================================= */
+.custom-map-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%); /* Centra el pin y lo sube para que la punta quede en el centro */
+  z-index: 10;
+  display: none !important; /* Ocultamos el pin en todos los proyectos */
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* Evita que el pin bloquee el click en el mapa */
+}
+
+.pin-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #0f172a; /* Color base */
+  border: 4px solid white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: pulse-pin 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* La "sombra" o base del pin */
+.custom-map-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+  transform: translateY(15px);
+  filter: blur(3px);
+}
+
+@keyframes pulse-pin {
+  0%, 100% { transform: scale(0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  50% { transform: scale(1.1); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+}
+
+/* En celulares las cards mitad se comportan igual que GPS:
+   logo centrado arriba siempre visible + texto centrado abajo */
+@media (max-width: 960px) {
+  .projects-grid.half-grid .project-card {
+    flex: 0 1 100%;
+    max-width: 100%;
+    height: 480px;
+  }
+  .projects-grid.half-grid .half-card-logo {
+    top: 35%;
+    left: 50%;
+    right: auto;
+    height: 120px;
+    max-width: 70%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  .projects-grid.half-grid .card-overlay {
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 1 !important;
+  }
+  .projects-grid.half-grid .card-info {
+    max-width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(0) !important;
+  }
+}
+
+/* --- Adaptación para celulares --- */
+@media (max-width: 768px) {
+  .project-card {
+    flex: 0 1 100%; /* La tarjeta ocupa todo el ancho disponible en celular */
+    max-width: 100%; /* Asegura que llene la pantalla correctamente en móviles */
+  }
+  .projects-grid.half-grid .project-card {
+    flex: 0 1 100%; /* En celular los nuevos proyectos también van a ancho completo */
+    max-width: 100%;
+  }
+  .projects-container {
+    padding: 0 20px; /* Liberamos espacio a los lados en celular */
+  }
+  .projects-section.is-viewing-details .projects-container {
+    padding: 0 20px;
+  }
+  .projects-section.is-viewing-details {
+    padding-top: 30px;
+    padding-bottom: 0;
+  }
+  .card-overlay {
+    opacity: 1 !important; /* Muestra el degradado y el contenido siempre en móviles */
+  }
+  .card-info {
+    transform: translateY(0) !important; /* Posiciona el texto y el botón en su lugar final */
+  }
+}
+
+.card-image {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-status {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 14px;
+  background: rgba(15, 23, 42, 0.85); /* Fondo oscuro elegante en lugar del gris opaco */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+.card-status::before {
+ content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: pulse-dot-white 2s infinite;
+}
+
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.card-info {
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  color: white;
+  width: 100%;
+  text-align: center;
+}
+
+.card-logo {
+  width: 80%;
+  max-width: 300px;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 50px auto;
+  filter: brightness(0) invert(1); 
+}
+.project-card:hover .card-logo {
+  transform: scale(1.4); /* Hace que el logo se agrande un 10% al poner el mouse */
+  transition: transform 2s ease; /* Hace que el crecimiento sea suave */
+}
+
+.card-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.card-info p {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.card-btn {
+  all: unset;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.project-card:hover .card-info {
+  transform: translateY(0);
+}
+
+.project-card:hover .card-image {
+  transform: scale(1.07);
+}
+
+.back-btn {
+  all: unset;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+/* =========================================
+   BOTÓN FLOTANTE VOLVER (SÓLO MOBILE)
+========================================= */
+.mobile-floating-back-btn {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 23, 42, 0.5); /* Fondo transparente efecto cristal */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobile-floating-back-btn.show-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mobile-floating-back-btn:active {
+  transform: translateX(-50%) translateY(0) scale(0.95);
+}
+
+/* =========================================
+   PROYECTO ESTRELLA (GPS)
+========================================= */
+.star-project-wrapper {
+  width: 100%;
+  height: 340px; /* Tarjeta un poco menos alta, más apaisada */
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.4s ease; /* Igual que las cards pequeñas, el contenedor no se eleva entero */
+}
+
+.star-project-wrapper:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.star-project-wrapper.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none; /* Evita cualquier interacción con la tarjeta */
+}
+
+.star-project-wrapper.disabled .star-project-image::after {
+  opacity: 1; /* Muestra el degradado para la legibilidad del texto */
+}
+
+.star-project-wrapper.disabled .star-project-content {
+  opacity: 1; /* Muestra el contenido (título, etc.) */
+  transform: translateY(0);
+}
+
+.star-project-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.star-project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.star-project-wrapper:hover .star-project-image img {
+  transform: scale(1.07); /* Mismo nivel de zoom que las otras cards */
+}
+
+.star-project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 60%, transparent 100%);
+  opacity: 0; /* Ocultamos el degradado inicialmente */
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1) !important;
+}
+
+.star-project-wrapper:hover .star-project-image::after {
+  opacity: 1; /* Aparece el degradado al pasar el mouse */
+}
+
+.star-status {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 14px;
+  background: rgba(227, 83, 54, 0.95); /* Color Terracota de GPS */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.star-status::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: pulse-dot-white 2s infinite;
+}
+
+@keyframes pulse-dot-white {
+  0% { box-shadow: 0 0 8px #ffffff, 0 0 0 0 rgba(255, 255, 255, 0.7); }
+  70% { box-shadow: 0 0 8px #ffffff, 0 0 0 10px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 8px #ffffff, 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.star-project-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px 40px; /* Reducimos el padding general para que encaje bien en 340px */
+  max-width: 600px;
+  color: white;
+  opacity: 0; /* Ocultamos el texto inicialmente */
+  transform: translateY(20px); /* Lo bajamos un poco */
+  transition: all 0.4s ease;
+}
+
+.star-project-wrapper:hover .star-project-content {
+  opacity: 1; /* El texto aparece */
+  transform: translateY(0); /* Y sube a su posición natural */
+}
+
+.star-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  height: 250px; /* Tamaño mucho más grande */
+  filter: brightness(0) invert(1);
+  opacity: 0; /* Mantiene el logo completamente oculto inicialmente */
+  transform: translate(-50%, -50%) scale(0.8); /* Centrado y preparado para el zoom */
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+  pointer-events: none; /* Evita que el logo gigante bloquee los clics en el botón o textos */
+}
+
+.star-project-wrapper:hover .star-logo {
+  opacity: 1; /* Aparece únicamente al hacer hover */
+  transform: translate(-50%, -50%) scale(1.25); /* Sigue acercándose hacia el usuario y se hace más grande */
+  transition: opacity 0.4s ease, transform 2.5s ease; /* Crecimiento suave y continuo al mantener el hover */
+}
+
+.star-project-content h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem); /* Título adaptado a la nueva altura */
+  margin-bottom: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.star-project-content p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-size: 0.95rem; /* Texto un poquito más chico */
+  display: -webkit-box;
+   /* Solo 2 líneas para que no desborde verticalmente */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.star-btn {
+   all: unset;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.star-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 960px) {
+  .star-project-wrapper {
+    height: 480px; /* Altura más proporcional a las cards inferiores */
+    min-height: 480px;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+  .star-project-image::after {
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+    opacity: 1; /* Muestra el degradado siempre en móviles */
+  }
+  .star-project-content {
+    padding: 30px 20px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1; /* Muestra el texto y botón siempre */
+    transform: translateY(0);
+  }
+  .star-status {
+    top: 15px;
+    right: 15px;
+  }
+  .star-logo {
+    top: 35%; /* Lo subimos para que el logo no choque con el texto al aparecer */
+    left: 50%;
+    height: 160px; /* Aumentamos el tamaño para que se vea mucho más imponente al hacer hover en celulares */
+    opacity: 1; /* Muestra el logo gigante de fondo siempre */
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
+}
+
+/* =========================================
+   HERO DEL DETALLE DEL PROYECTO (BANNER)
+========================================= */
+.detail-hero-banner {
+  position: relative;
+  z-index: 20;
+  width: 100vw;
+  min-height: 100vh;
+  left: 50%;
+  transform: translateX(-50%); /* Truco para romper el contenedor y ocupar 100% */
+  border-radius: 0;
+  padding: 100px 40px 80px;
+  margin-top: -60px; /* Absorbe el espacio superior para pegar la imagen al techo */
+  margin-bottom: 0; /* Fundamental: elimina el espacio para que se pegue al carrusel */
+  display: flex;
+  justify-content: center; /* Centra el contenido interior */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.detail-hero-image-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.detail-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: dynamicMotion 12s ease-in-out infinite alternate;
+}
+
+@keyframes dynamicMotion {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.2) translate(-2%, 2%); }
+}
+
+.detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 40%, rgba(15, 23, 42, 0.1) 100%);
+  z-index: 1;
+}
+
+.detail-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1300px; /* Alineado con el resto del contenido de la página */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .back-btn {
+  color: #cbd5e1 !important;
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .back-btn:hover {
+  color: #ffffff !important;
+  opacity: 1;
+  transform: translateX(-5px);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .planos-tag {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-title {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  color: #ffffff !important;
+  letter-spacing: -2px;
+  margin: 20px 0;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-title span {
+  color: #94a3b8 !important;
+  font-weight: 300;
+  display: block;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-hero-desc {
+  color: #ffffff;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  font-weight: 500;
+  max-width: 750px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.detail-hero-tabs {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: auto;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  position: relative;
+  border: none;
+  padding: 12px 24px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   DROPDOWN DE TIPOLOGÍAS
+========================================= */
+.custom-dropdown-hover {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-selected-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 220px;
+  gap: 15px;
+}
+
+@media (hover: hover) {
+  .custom-dropdown-hover:hover .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 100;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+@media (hover: hover) {
+  .custom-dropdown-hover:hover .dropdown-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.custom-dropdown-hover.is-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.custom-dropdown-hover.is-open .dropdown-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-options .detail-tab-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 20px;
+  margin: 0;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  box-shadow: none !important;
+  box-sizing: border-box; /* Obliga al padding a quedarse dentro del ancho */
+}
+
+.dropdown-options .detail-tab-btn:hover,
+.dropdown-options .detail-tab-btn.active {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  transform: none !important; /* Evita que el botón "salte" o se desajuste */
+}
+
+.dropdown-options .detail-tab-btn::after {
+  display: none !important; 
+}
+
+/* TOOLTIP HOVER PARA BOTONES DE TIPOLOGÍA */
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn::after {
+  content: attr(data-status);
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.is-sold::after {
+  background: #dc2626;
+  color: white;
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn.is-available::after {
+  background: #10b981;
+  color: white;
+}
+.projects-section.is-viewing-details .detail-hero-content .detail-tab-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn,
+.hero-section .detail-brochure-btn {
+  color: white !important;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+/* Color original esmeralda para los proyectos */
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn {
+  background: rgba(16, 185, 129, 0.9) !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+}
+
+.projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn:hover {
+  background: #10b981 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Color azul acorde al Hero para el botón principal */
+.hero-section .detail-brochure-btn {
+  background: rgba(59, 109, 180, 0.9) !important;
+  border: 1px solid rgba(59, 109, 180, 0.5) !important;
+}
+
+.hero-section .detail-brochure-btn:hover {
+  background: #3b6db4 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 109, 180, 0.3);
+}
+
+/* =========================================
+   FLECHA ANIMADA (SCROLL DOWN)
+========================================= */
+.scroll-down-indicator {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  animation: bounceArrow 2s infinite;
+  transition: color 0.3s ease;
+}
+
+.scroll-down-indicator:hover {
+  color: #ffffff;
+}
+
+@keyframes bounceArrow {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  40% { transform: translateY(-10px) translateX(-50%); }
+  60% { transform: translateY(-5px) translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .detail-hero-banner {
+    padding: 80px 20px 40px; /* Más espacio superior en celular */
+  }
+  .detail-hero-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
+  }
+  .detail-hero-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+    gap: 15px;
+  }
+  .detail-hero-tabs .planos-tabs {
+    display: flex;
+    width: 100%;
+    overflow: visible; /* Fundamental para que el menú pueda salir de la tarjeta */
+  }
+  .projects-section.is-viewing-details .mobile-floating-back-btn {
+    display: flex;
+  }
+  .dropdown-selected-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-tab-btn {
+    flex: 0 0 auto; /* Evita que los botones se encojan */
+    width: auto;
+    white-space: nowrap; /* Mantiene el texto en una sola línea */
+    text-align: center;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-tab-btn::after {
+    display: none; /* Ocultar tooltip en celulares para que no desborde la pantalla */
+  }
+  .projects-section.is-viewing-details .detail-hero-content .detail-brochure-btn,
+  .hero-section .detail-brochure-btn {
+    justify-content: center;
+    width: 100%;
+    /* Efecto Glassmorphism para el botón en celular */
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* Ocultar elementos de navegación flotantes en celulares al abrir detalles */
+@media (max-width: 768px) {
+  body.project-open-mobile .nav-desktop,
+  body.project-open-mobile .nav-mobile,
+  body.project-open-mobile .whatsapp-float-btn {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* =========================================
+   CARRUSEL CENTRADO (Cover Flow)
+========================================= */
+.project-detail-carousel {
+  position: relative;
+  z-index: 30; /* Eleva el carrusel entero para que su menú desplegable pase por encima de la sección inferior */
+  width: 100vw; /* Ocupa el 100% de la pantalla */
+ height: 100vh; /* Altura más equilibrada para envolver las tarjetas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  margin-bottom: 0; /* Eliminamos el margen para pegarlo a la sección de abajo */
+  /* clip-path permite que los dropdowns se desplieguen hacia abajo ampliamente sin ser cortados */
+  clip-path: inset(0 0 -800px 0);
+  box-shadow: inset 0 15px 30px rgba(0, 0, 0, 0.4), inset 0 -15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Trama de marca de agua para el fondo del carrusel */
+.project-detail-carousel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/molca_iso1.png');
+  background-repeat: repeat; /* Repite el logo uno al lado del otro */
+  background-size: 60px; /* Tamaño de cada logo (puedes achicarlo o agrandarlo) */
+  opacity: 0.04; /* Transparencia súper sutil para que sea elegante */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================
+   FONDOS DEL CARRUSEL POR PROYECTO
+   (los colores de cada tema viven en el CSS de cada proyecto)
+========================================= */
+
+.pd-carousel-track {
+  position: relative;
+  width: 100%;
+  max-width: none; /* Quitamos el límite para que se pueda estirar */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pd-slide {
+  position: absolute;
+  width: 55vw; /* La tarjeta central es dinámica y gigante */
+  max-width: 950px;
+  height: 500px;
+  border-radius: 0;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(0) scale(0.8);
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.pd-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+  transition: filter 0.6s ease;
+}
+
+.pd-slide.active {
+  opacity: 1;
+  z-index: 3;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  box-shadow: 0 20px 30px rgba(2, 2, 2, 0.3);
+}
+
+.pd-slide.active img {
+  filter: brightness(1);
+}
+
+.pd-slide.prev {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(-50%) scale(0.85); /* Las empujamos un poco más hacia los bordes */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pd-slide.next {
+  opacity: 1;
+  z-index: 2;
+  transform: translateX(50%) scale(0.85);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pd-nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #0f172a;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pd-nav-btn:hover {
+  background: #0f172a;
+  color: white;
+}
+
+.pd-nav-btn.prev { left: 2vw; }
+.pd-nav-btn.next { right: 2vw; }
+
+@media (max-width: 768px) {
+  .project-detail-carousel { 
+    height: 500px; 
+    margin-top: 0;
+    margin-bottom: 0; /* También lo pegamos en celulares */
+  }
+  .pd-slide { width: 80vw; height: 300px; }
+  .pd-slide.prev { transform: translateX(-40%) scale(0.85); }
+  .pd-slide.next { transform: translateX(40%) scale(0.85); }
+  .pd-nav-btn { width: 40px; height: 40px; }
+  .pd-nav-btn.prev { left: 10px; }
+  .pd-nav-btn.next { right: 10px; }
+  .planos-content { width: 100%; }
+}
+
+/* =========================================
+   ESTADÍSTICAS DEL HERO EN LOS PROYECTOS
+========================================= */
+.project-info-card-overlay {
+  position: absolute;
+  top: 50vh;
+  transform: translateY(-50%);
+  right: max(40px, calc(50vw - 610px)); /* Alineado matemáticamente al borde derecho del contenedor de 1300px */
+  z-index: 25; /* Lo coloca por encima de los fondos de colores pero debajo de la navegación */
+}
+
+/* Forzar colores claros y sombras en la tarjeta para no heredar los textos oscuros de la sección */
+.project-info-card-overlay .info-val {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.project-info-card-overlay .info-lab {
+  color: #cbd5e1 !important;
+}
+
+.project-info-card-overlay .info-icon-wrapper {
+  color: #ffffff !important;
+}
+
+@media (max-width: 1023px) {
+  .project-info-card-overlay {
+    display: none; /* Se oculta en móviles para no tapar los títulos, igual que en el Home */
+  }
+}
+
+/* =========================================
+   AJUSTE DE ESPACIO PARA LA SECCIÓN UBICACIÓN (MAPA)
+========================================= */
+.projects-section.is-viewing-details .location-section {
+  padding-top: 20px !important; /* Reduce el espacio enorme que había entre los planos y el mapa */
+}
+
+@media (max-width: 768px) {
+  .projects-section.is-viewing-details .location-section {
+    padding-top: 0px !important; /* Aún menos espacio en celulares para un flujo más rápido */
+  }
+
+  /* Ajuste para que el mapa de ubicación se vea completo y centrado en celulares (Excluyendo GPS y GS01) */
+  .projects-section.is-viewing-details:not(.theme-gps):not(.theme-gs01) .map-container {
+    width: 100% !important; /* Ocupa todo el ancho disponible */
+   
+    height: 450px !important; /* Le damos más altura para que sea más rectangular */
+  }
+  .projects-section.is-viewing-details:not(.theme-gps):not(.theme-gs01) .static-map-image {
+    object-fit: cover !important; /* 'cover' elimina el margen blanco dejando la imagen a borde completo */
+    object-position: center !important; /* Asegura que quede siempre en el medio */
+  }
+}
+
+/* =========================================
+   COMING SOON CARDS (NUEVOS PROYECTOS)
+========================================= */
+.project-card.coming-soon-card {
+  height: 275px; /* Mitad de la altura de las tarjetas normales (550px) */
+  background-color: #f1f5f9; /* Color de fondo sutil */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default; /* No clickeable ya que no tiene detalles aún */
+}
+
+.coming-soon-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #94a3b8; /* Gris medio, muy sutil */
+  margin: 0;
+  transition: all 0.4s ease;
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.coming-soon-overlay {
+  background: rgba(15, 23, 42, 0.85); /* Fondo que cubre y oscurece */
+  justify-content: center; /* Centramos el texto horizontalmente */
+  align-items: center;
+  padding: 20px;
+}
+
+.project-card.coming-soon-card:hover .coming-soon-title {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background-color: #3b6db4; /* Azul de acento (combinable) */
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 0;
+  margin-top: 15px;
+}
+
+.coming-soon-badge::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: pulse-dot-white 2s infinite;
+}
+
+@media (max-width: 768px) {
+  .project-card.coming-soon-card {
+    height: 220px;
+  }
+  .coming-soon-title {
+    display: none; /* Ocultamos el título de fondo porque en móviles el overlay oscuro y cartel siempre están visibles */
+  }
+}
