@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Reveal, RevealLine } from '../components/ui/Reveal'
-import { TeamScroll } from '../components/team/TeamScroll'
+import { Reveal, RevealLine } from '../ui/Reveal'
+import { TeamScroll } from '../team/TeamScroll'
 
 const pillars = [
   {
@@ -240,9 +240,9 @@ const SectionHeader = ({ kicker, titleLines, text }) => {
   )
 }
 
-export const Nosotros = () => {
+export const AboutSection = () => {
   return (
-    <>
+    <div id="nosotros">
       <section className="bg-white pt-28">
         <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
           <SectionHeader
@@ -315,8 +315,8 @@ export const Nosotros = () => {
           <TeamScroll />
         </div>
       </section>
-    </>
+    </div>
   )
 }
 
-export default Nosotros
+export default AboutSection

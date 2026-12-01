@@ -7,13 +7,13 @@ const links = [
   { to: '/constructora', label: 'Constructora' },
   { to: '/desarrollos', label: 'Desarrollos' },
   { to: '/proyectos', label: 'Proyectos' },
-  { to: '/nosotros', label: 'Nosotros' },
+  { to: '/#nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
 const desktopLinks = links.filter((link) => link.to !== '/contacto')
 
 export const Navbar = () => {
-  const { pathname } = useLocation()
+  const { pathname, key: locationKey } = useLocation()
   const isHome = pathname === '/'
   const [open, setOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
@@ -27,7 +27,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     setOpen(false)
-  }, [pathname])
+  }, [locationKey])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -45,9 +45,9 @@ export const Navbar = () => {
   }, [])
 
   const viewportHeight = typeof window === 'undefined' ? 800 : window.innerHeight
-  // El hero de la home mide 500vh: mientras está en pantalla el header es
+  // El hero de la home mide 600vh: mientras está en pantalla el header es
   // transparente sobre las imágenes; después (y en el resto de páginas) tiene fondo sólido.
-  const inHero = isHome && scrollY < viewportHeight * 4
+  const inHero = isHome && scrollY < viewportHeight * 6 - 80
   const onImage = inHero || open
   const hideBrand = inHero && scrollY < viewportHeight * 0.3 && !open
 
