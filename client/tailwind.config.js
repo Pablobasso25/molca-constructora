@@ -24,8 +24,13 @@ export default {
         'scroll-line': 'scrollLine 2s ease-in-out infinite',
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
+        'cta-pulse': 'ctaPulse 2s ease-out infinite',
       },
       keyframes: {
+        ctaPulse: {
+          '0%': { boxShadow: '0 0 0 0 rgba(245, 158, 11, 0.7)' },
+          '70%, 100%': { boxShadow: '0 0 0 18px rgba(245, 158, 11, 0)' },
+        },
         scrollLine: {
           '0%': { transform: 'translateY(-100%)' },
           '100%': { transform: 'translateY(200%)' },
