@@ -9,14 +9,21 @@ const ProjectCard = ({ project }) => {
     'terreno': <MapPin className="w-5 h-5" />,
   }
 
+  // Con "slug" la tarjeta abre la ficha de la obra (otra página); sin él, el detalle de la API.
+  const Wrapper = project.slug ? 'a' : Link
+  const target = project.slug
+    ? { href: `/desarrollo.html?obra=${project.slug}` }
+    : { to: `/proyecto/${project.id}` }
+
   return (
-    <Link to={`/proyecto/${project.id}`} className="group block bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-molca-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
+    <Wrapper {...target} className="group block bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-molca-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
       <div className="relative h-48 overflow-hidden">
         <img
           src={project.imagen || 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=600&q=80'}
           alt={project.titulo}
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           onError={(event) => {
+            event.target.onerror = null
             event.target.src = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=600&q=80'
           }}
         />
@@ -43,7 +50,7 @@ const ProjectCard = ({ project }) => {
           <span>{project.estado}</span>
         </div>
       </div>
-    </Link>
+    </Wrapper>
   )
 }
 
