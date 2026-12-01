@@ -1,0 +1,235 @@
+.footer-section {
+  line-height: normal;
+  background-color: #080c17; /* Un tono apenas más oscuro que la sección de contacto para hacer contraste */
+  padding: 60px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* Sutil línea separadora */
+}
+
+.footer-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-logo {
+  max-width: 130px; 
+  height: auto;
+  opacity: 0.5; /* Lo hacemos sutil para no robar protagonismo */
+  filter: brightness(0) invert(1); /* Lo vuelve blanco puro */
+  transition: opacity 0.3s ease;
+}
+
+.footer-logo:hover {
+  opacity: 0.9; /* Se ilumina al pasar el mouse */
+}
+
+/* --- Top Row: 3 Columnas --- */
+.footer-top-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 0.8fr;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 40px;
+}
+
+.footer-invest-col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-self: start;
+  max-width: 420px;
+}
+
+.footer-invest-title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.footer-invest-title span {
+  background: linear-gradient(135deg, #ffffff, #3b6db4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-invest-desc {
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.footer-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-self: center;
+  margin-left: 50px; /* Aleja el bloque de contacto del medio hacia la derecha */
+}
+
+.footer-brand-col {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 50px; /* Aumentamos el espacio para separarlo más del logo */
+}
+
+.footer-socials-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra el texto "Seguinos" justo en medio de los iconos */
+  gap: 15px;
+}
+
+.footer-socials-title {
+  color: white;
+  font-size: 0.9rem;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* --- Información de Contacto Izquierda --- */
+.footer-info-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+}
+
+.footer-icon-inline {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.footer-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-info-text h4 {
+  font-size: 0.8rem;
+  color: white;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-info-text p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- Redes Sociales --- */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  color: white;
+  background: #10b981;
+  transform: translateY(-3px);
+}
+
+/* --- Bottom Row: Textos Copyright --- */
+.footer-bottom-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.footer-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* Separación sutil entre el copyright y tu firma */
+}
+
+.footer-copyright {
+  color: #64748b;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.footer-developer {
+  color: #475569; /* Un tono un poco más oscuro y sutil */
+  font-size: 0.75rem; /* Letra un poco más chica */
+  text-align: center;
+  margin: 0;
+  text-decoration: none; /* Evita el subrayado típico de enlace */
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-developer:hover {
+  opacity: 0.8; /* Efecto sutil al pasar el mouse */
+}
+
+.footer-developer span {
+  color: #94a3b8; /* Destaca tu marca */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- Responsive Celulares y Tablets --- */
+@media (max-width: 968px) {
+  .footer-top-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 50px;
+  }
+  .footer-invest-col {
+    order: 1;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-contact-col {
+    align-items: center;
+    order: 2;
+    justify-self: center;
+    margin-left: 0; /* Lo reiniciamos en celulares para que quede bien centrado */
+  }
+  .footer-info-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .footer-info-text {
+    align-items: center;
+  }
+  .footer-brand-col, .footer-socials-wrapper {
+    align-items: center;
+    order: 3;
+    justify-self: center;
+  }
+}

@@ -1,0 +1,98 @@
+.nav-button, .mobile-button, .menu-toggle {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-desktop {
+  position: fixed;
+  z-index: 100;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-container {
+  display: flex;
+  gap: 16px;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+.nav-bottom {
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: navRevealBottom 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+}
+@keyframes navRevealBottom {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    filter: blur(0);
+  }
+}
+.icon-wrapper {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0; 
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.4); 
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #475569;
+  position: relative;
+  z-index: 2;
+}
+.nav-button.active .icon-wrapper {
+  background: #ffffff; 
+  color: #0f172a;
+  border-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+.nav-label {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  opacity: 0;
+  background: #ffffff; 
+  color: #0f172a;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+.nav-button:hover .nav-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-button:not(.active):hover .icon-wrapper {
+  border-color: #ffffff;
+  color: #0f172a;
+  background: #ffffff; 
+}
+
+/* --- Oculta el navbar cuando llega al Footer --- */
+.nav-desktop.nav-hidden {
+  transform: translateX(-50%) translateY(100px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

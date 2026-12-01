@@ -4,7 +4,7 @@ import CoverflowCarousel from './CoverflowCarousel'
 export const TerminadosSection = ({ projects, className }) => {
   return (
     <section className={className} id="terminados">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1700px] px-4 pb-24 pt-28 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-8 text-center">
             <h2 className="section-title">Proyectos Terminados</h2>
