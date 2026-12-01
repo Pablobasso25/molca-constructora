@@ -22,5 +22,10 @@ export const getImageUrl = (path) => {
   // q_auto: Ajusta la calidad visualmente perfecta pero con el menor peso posible
   return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto/${path}`;
 };
+export const getResizedImageUrl = (url, width) => {
+  if (!url || !url.includes("/upload/")) return url;
+  const urlWithoutScale = url.replace(/c_scale,w_\d+\//, "");
+  return urlWithoutScale.replace("/upload/", `/upload/c_scale,w_${width}/`);
+};
 
 export default getImageUrl;
