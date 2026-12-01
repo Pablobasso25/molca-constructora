@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import Lenis from '@studio-freight/lenis'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Navbar from './components/navbar/Navbar'
-import Footer from './components/footer/Footer'
+import Footer from './landing/components/hero/Footer'
+import WhatsAppButton from './landing/components/contact/WhatsAppButton'
 import Home from './pages/Home'
 import Constructora from './pages/Constructora'
 import Desarrollos from './pages/Desarrollos'
@@ -51,6 +52,7 @@ export const App = () => {
           </Routes>
         </main>
         <Footer />
+        <WhatsAppButton />
       </div>
     </BrowserRouter>
   )
