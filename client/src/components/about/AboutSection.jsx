@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Reveal, RevealLine } from '../ui/Reveal'
 import { TeamScroll } from '../team/TeamScroll'
+import { ServicesSection } from './ServicesSection'
 
 const pillars = [
   {
@@ -28,65 +28,6 @@ const pillars = [
     title: 'Presencia nacional',
     description:
       'Nuestra huella se extiende desde el norte hasta el centro del país. En cada provincia dejamos algo más que obras: dejamos compromiso, conocimiento del territorio y una forma responsable de hacer.',
-  },
-]
-
-const businessAreas = [
-  {
-    name: 'Constructora',
-    to: '/constructora',
-    description:
-      'Ejecutamos obras con equipos técnicos especializados, rigor en plazos y costos, y control de calidad en cada etapa. De la excavación al detalle de terminación.',
-    services: [
-      {
-        title: 'Movimiento de suelos',
-        description: 'Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.',
-      },
-      {
-        title: 'Hormigones',
-        description: 'Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.',
-      },
-      {
-        title: 'Arquitectura',
-        description: 'Construcción tradicional y sistema steel frame.',
-      },
-      {
-        title: 'Obras industriales y metalúrgicas',
-        description: 'Estructuras metálicas, naves industriales, documentación técnica y dirección de obras.',
-      },
-      {
-        title: 'Obras eléctricas',
-        description: 'Subestaciones, paneles solares, inversores, transformadores y sistemas de monitoreo.',
-      },
-    ],
-  },
-  {
-    name: 'Desarrolladora',
-    to: '/desarrollos',
-    description:
-      'Desarrollamos proyectos residenciales y comerciales desde la concepción hasta la entrega, con propuesta de valor definida para inversores y compradores finales.',
-    services: [
-      {
-        title: 'Proyectos en pozo',
-        description: 'Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.',
-      },
-      {
-        title: 'Residencial',
-        description: 'Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.',
-      },
-      {
-        title: 'Comercial e industrial',
-        description: 'Infraestructura para empresas que buscan operar y crecer.',
-      },
-      {
-        title: 'Gestión integral',
-        description: 'Administración propia, expensas accesibles y acompañamiento en cada etapa del desarrollo.',
-      },
-      {
-        title: 'Terminaciones de calidad',
-        description: 'Carpintería de aluminio con DVH, porcelanato, mesadas de granito, artefactos de primera línea.',
-      },
-    ],
   },
 ]
 
@@ -254,56 +195,7 @@ export const AboutSection = () => {
         <PillarsBand />
       </section>
 
-      <section className="bg-gray-50 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {businessAreas.map((area, areaIndex) => (
-              <Reveal key={area.name} delay={areaIndex * 0.15} className="h-full">
-                <article className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-                  <RevealLine className="bg-molca-blue" thickness="h-1" delay={areaIndex * 0.15 + 0.2} />
-                  <div className="flex flex-1 flex-col p-8">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-molca-blue">
-                    Unidad de negocio
-                  </p>
-                  <h3 className="mt-3 font-display text-3xl font-extralight uppercase tracking-wide text-molca-dark md:text-4xl">
-                    {area.name}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-gray-600">{area.description}</p>
-                  <ul className="mt-8 divide-y divide-gray-200 border-t border-gray-200">
-                    {area.services.map((service, serviceIndex) => (
-                      <motion.li
-                        key={service.title}
-                        className="group flex gap-4 py-4"
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-40px' }}
-                        transition={{ duration: 0.7, delay: serviceIndex * 0.08, ease: easeOutBezier }}
-                      >
-                        <span className="w-6 shrink-0 pt-0.5 font-display text-sm text-molca-blue">
-                          {String(serviceIndex + 1).padStart(2, '0')}
-                        </span>
-                        <div className="transition-transform duration-300 group-hover:translate-x-1">
-                          <h4 className="text-[12px] font-semibold uppercase tracking-widest text-molca-dark transition-colors duration-300 group-hover:text-molca-blue">
-                            {service.title}
-                          </h4>
-                          <p className="mt-1 text-sm leading-relaxed text-gray-600">{service.description}</p>
-                        </div>
-                      </motion.li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={area.to}
-                    className="mt-auto pt-8 text-sm font-semibold text-molca-blue hover:underline"
-                  >
-                    Ver obras →
-                  </Link>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

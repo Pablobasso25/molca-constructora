@@ -22,7 +22,7 @@ const CoverflowItem = ({ project, offset, onSelect, reduceMotion, hasEntered, is
 
   return (
     <motion.li
-      className="absolute left-1/2 top-1/2 -ml-[140px] -mt-[190px] h-[380px] w-[280px] list-none sm:-ml-[170px] sm:-mt-[230px] sm:h-[460px] sm:w-[340px]"
+      className="absolute inset-0 m-auto h-[calc(100%-2rem)] w-[290px] list-none sm:w-[400px] lg:w-[540px]"
       style={{ transformPerspective: 900, pointerEvents: isVisible ? 'auto' : 'none' }}
       initial={false}
       animate={
@@ -58,15 +58,15 @@ const CoverflowItem = ({ project, offset, onSelect, reduceMotion, hasEntered, is
         />
         <div className="absolute inset-0 bg-gradient-to-t from-molca-dark/90 via-molca-dark/10 to-transparent" />
         <div
-          className={`absolute inset-x-0 bottom-0 p-5 text-left text-white transition-opacity duration-500 ${
+          className={`absolute inset-x-0 bottom-0 p-5 text-left text-white transition-opacity duration-500 sm:p-8 ${
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="mb-2 inline-block rounded-full bg-molca-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-molca-dark">
+          <span className="mb-3 inline-block rounded-full bg-molca-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-molca-dark sm:px-4 sm:py-1.5 sm:text-sm">
             Entregado {project.anio}
           </span>
-          <h3 className="font-display text-xl font-bold leading-tight">{project.titulo}</h3>
-          <p className="mt-1 text-sm text-white/80">{project.ciudad}</p>
+          <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">{project.titulo}</h3>
+          <p className="mt-1 text-sm font-medium text-white sm:text-base lg:text-lg">{project.ciudad}</p>
         </div>
       </button>
     </motion.li>
@@ -114,7 +114,7 @@ export const CoverflowCarousel = ({ projects }) => {
       onKeyDown={handleKeyDown}
     >
       <motion.ul
-        className="relative m-0 h-[440px] cursor-grab touch-pan-y overflow-hidden p-0 active:cursor-grabbing sm:h-[540px] [mask-image:linear-gradient(to_right,transparent_2%,black_22%,black_78%,transparent_98%)]"
+        className="relative m-0 h-[450px] cursor-grab touch-pan-y overflow-hidden p-0 active:cursor-grabbing sm:h-[560px] lg:h-[min(640px,calc(100svh-260px))] lg:min-h-[460px] [mask-image:linear-gradient(to_right,transparent_2%,black_22%,black_78%,transparent_98%)]"
         style={{ perspective: 1200 }}
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
@@ -139,9 +139,9 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goPrev}
           aria-label="Proyecto anterior"
-          className="rounded-full border border-molca-dark/20 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white"
+          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={24} />
         </button>
         <div className="flex gap-2">
           {projects.map((project, index) => (
@@ -160,9 +160,9 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goNext}
           aria-label="Proyecto siguiente"
-          className="rounded-full border border-molca-dark/20 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white"
+          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={24} />
         </button>
       </div>
     </div>
