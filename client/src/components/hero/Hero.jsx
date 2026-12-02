@@ -29,6 +29,7 @@ let introPlayed = false;
 
 const unlockScroll = () => {
   document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
   document.documentElement.dataset.intro = "done";
   window.lenisInstance?.start();
   // En mobile el layout cambia al soltar el overflow: forzamos a Framer/Lenis a remedir.
