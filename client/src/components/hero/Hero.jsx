@@ -31,6 +31,11 @@ const unlockScroll = () => {
   document.documentElement.style.overflow = "";
   document.documentElement.dataset.intro = "done";
   window.lenisInstance?.start();
+  // En mobile el layout cambia al soltar el overflow: forzamos a Framer/Lenis a remedir.
+  requestAnimationFrame(() => {
+    window.lenisInstance?.resize();
+    window.dispatchEvent(new Event("resize"));
+  });
 };
 
 const sections = {
@@ -135,16 +140,15 @@ const Panel = ({ side, split, overlay, tint, shade, splitOpacity, detailOpacity 
   return (
     <motion.div
       style={{ x: wrapX }}
-      className="absolute inset-0 overflow-hidden will-change-transform"
+      className="absolute inset-0 overflow-hidden md:will-change-transform"
     >
       <motion.div
         style={{ x: innerX }}
-        className="absolute inset-0 will-change-transform"
+        className="absolute inset-0 md:will-change-transform"
       >
         <img
           src={section.img}
           alt=""
-          decoding="async"
           className="h-full w-full object-cover grayscale brightness-90"
         />
         <motion.div style={{ opacity: tint }} className="absolute inset-0">
@@ -283,6 +287,13 @@ export const Hero = () => {
     const timeoutId = setTimeout(finish, 2600);
     return () => clearTimeout(timeoutId);
   }, [stage]);
+
+  // Red de seguridad: si la intro quedó trabada en mobile, la cerramos igual.
+  useEffect(() => {
+    if (done) return;
+    const safetyId = setTimeout(finish, 10000);
+    return () => clearTimeout(safetyId);
+  }, [done]);
 
   const split = useMap(
     scrollProgress,

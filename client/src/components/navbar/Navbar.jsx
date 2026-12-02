@@ -135,9 +135,9 @@ export const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-molca-dark px-8 sm:px-16 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-molca-dark px-6 pb-8 pt-24 sm:px-16 lg:hidden"
           >
-            <ul className="space-y-3">
+            <ul className="my-auto space-y-2 py-6 sm:space-y-3">
               {links.map((link, index) => (
                 <motion.li
                   key={link.to}
@@ -147,14 +147,14 @@ export const Navbar = () => {
                 >
                   <Link
                     to={link.to}
-                    className="font-display block text-4xl font-extralight uppercase tracking-wide text-white/80 transition-colors hover:text-white sm:text-6xl"
+                    className="font-display block py-1 text-[clamp(1.4rem,7vw,1.85rem)] font-extralight uppercase leading-tight tracking-wide text-white/80 transition-colors hover:text-white sm:text-5xl"
                   >
                     {link.label}
                   </Link>
                 </motion.li>
               ))}
             </ul>
-            <p className="absolute bottom-8 left-8 text-[11px] uppercase tracking-widest text-white/40 sm:left-16">
+            <p className="shrink-0 text-[11px] uppercase tracking-widest text-white/40">
               Salta, Argentina
             </p>
           </motion.nav>
