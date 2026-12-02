@@ -1,16 +1,45 @@
 import { ArrowRight } from 'lucide-react'
 
-// Botón de entrada: ámbar sobre azul, con pulso para invitar al clic.
-// Va dentro de un enlace con la clase "group".
-export const CtaPill = ({ children, className = '' }) => (
-  <span
-    className={`inline-flex items-center gap-3 rounded-full bg-molca-accent py-1.5 pl-5 pr-1.5 font-display text-xs font-extrabold uppercase tracking-widest text-molca-dark transition duration-300 [text-shadow:none] group-hover:scale-105 group-hover:bg-white group-focus-visible:ring-4 group-focus-visible:ring-white motion-safe:animate-cta-pulse sm:gap-5 sm:py-2 sm:pl-9 sm:pr-2 sm:text-base ${className}`}
-  >
-    {children}
-    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-molca-dark text-white sm:h-12 sm:w-12">
-      <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 sm:h-6 sm:w-6" />
+const variants = {
+  primary: {
+    border: 'border-white',
+    fill: 'bg-[var(--hero-button-fill,#3b6db4)]',
+    hoverBorder: 'group-hover:border-[var(--hero-button-fill,#3b6db4)]',
+    hoverText: '',
+    Icon: ArrowRight,
+    iconHover: 'group-hover:translate-x-2',
+  },
+  secondary: {
+    border: 'border-white/60',
+    fill: 'bg-white',
+    hoverBorder: 'group-hover:border-white',
+    hoverText: 'group-hover:text-molca-dark',
+    Icon: null,
+    iconHover: '',
+  },
+}
+
+export const CtaPill = ({ children, className = '', variant = 'primary' }) => {
+  const { border, fill, hoverBorder, hoverText, Icon, iconHover } = variants[variant]
+
+  return (
+    <span
+      className={`relative inline-flex items-center overflow-hidden rounded-sm border-2 ${border} bg-molca-dark/50 font-display text-xs font-extrabold uppercase tracking-[0.25em] text-white backdrop-blur-sm transition duration-300 [text-shadow:none] ${hoverBorder} group-focus-visible:ring-4 group-focus-visible:ring-white sm:text-sm ${className}`}
+    >
+      <span
+        aria-hidden
+        className={`absolute inset-0 -translate-x-full ${fill} transition-transform duration-500 ease-out group-hover:translate-x-0`}
+      />
+      <span
+        className={`relative z-10 flex items-center gap-4 px-6 py-3 transition-colors duration-500 sm:gap-6 sm:px-10 sm:py-4 ${hoverText}`}
+      >
+        {children}
+        {Icon && (
+          <Icon aria-hidden className={`h-4 w-4 transition-transform duration-500 sm:h-5 sm:w-5 ${iconHover}`} />
+        )}
+      </span>
     </span>
-  </span>
-)
+  )
+}
 
 export default CtaPill

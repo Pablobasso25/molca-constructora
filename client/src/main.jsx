@@ -7,6 +7,10 @@ import './index.css'
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
 }
+const navigationEntry = performance.getEntriesByType('navigation')[0]
+if (navigationEntry && navigationEntry.type === 'reload' && window.location.hash) {
+  window.history.replaceState(null, '', window.location.pathname + window.location.search)
+}
 window.scrollTo(0, 0)
 
 ReactDOM.createRoot(document.getElementById('root')).render(

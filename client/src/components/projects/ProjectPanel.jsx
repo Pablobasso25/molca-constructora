@@ -6,8 +6,8 @@ const progressSegments = 10
 
 const statusStyles = {
   'en obra': { label: 'En obra', dot: 'bg-molca-accent', pulse: true },
-  entregado: { label: 'Entregado', dot: 'bg-emerald-400', pulse: false },
-  planeado: { label: 'En proyecto', dot: 'bg-molca-secondary', pulse: false },
+  entregado: { label: 'Entregado', dot: 'bg-emerald-500', pulse: false },
+  planeado: { label: 'En proyecto', dot: 'bg-slate-300', pulse: false },
 }
 
 const StatusTag = ({ status }) => (

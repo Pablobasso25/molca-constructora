@@ -10,10 +10,13 @@ export default {
         molca: {
           dark: '#0d2f49',
           blue: '#3b6db4',
-          primary: '#1e3a8a',
-          secondary: '#3b82f6',
-          accent: '#f59e0b',
+          primary: '#3b6db4',
+          secondary: '#0d2f49',
+          accent: '#7aa6e6',
+          night: '#0f172a',
           light: '#f8fafc',
+          whatsapp: '#25d366',
+          whatsappDark: '#1ebd5a',
         }
       },
       fontFamily: {
@@ -23,13 +26,13 @@ export default {
       animation: {
         'scroll-line': 'scrollLine 2s ease-in-out infinite',
         'fade-in': 'fadeIn 0.5s ease-in-out',
+        'arrow-nudge': 'arrowNudge 1.4s ease-in-out infinite',
         'slide-up': 'slideUp 0.5s ease-out',
-        'cta-pulse': 'ctaPulse 2s ease-out infinite',
       },
       keyframes: {
-        ctaPulse: {
-          '0%': { boxShadow: '0 0 0 0 rgba(245, 158, 11, 0.7)' },
-          '70%, 100%': { boxShadow: '0 0 0 18px rgba(245, 158, 11, 0)' },
+        arrowNudge: {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '50%': { transform: 'translateX(8px)' },
         },
         scrollLine: {
           '0%': { transform: 'translateY(-100%)' },
