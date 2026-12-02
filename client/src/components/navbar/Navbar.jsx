@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import LogoMolca from '../../../public/img/molca1.png'
 
 const links = [
   { to: '/', label: 'Inicio' },
   { to: '/constructora', label: 'Constructora' },
-  { to: '/desarrollos', label: 'Desarrollos' },
+  { to: '/desarrollos', label: 'Desarrolladora' },
   { to: '/proyectos', label: 'Proyectos' },
   { to: '/#nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
@@ -84,7 +85,7 @@ export const Navbar = () => {
             hideBrand ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         >
-          MOLCA
+          <img src={LogoMolca} alt="MOLCA" className="h-10 w-auto" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
@@ -109,7 +110,7 @@ export const Navbar = () => {
           <Link
             to="/contacto"
             aria-current={pathname === '/contacto' ? 'page' : undefined}
-            className={`rounded-full px-6 py-3 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-300 ${pill}`}
+            className={`rounded-sm px-6 py-3 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-300 ${pill}`}
           >
             Contacto
           </Link>
@@ -135,7 +136,7 @@ export const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-[#0d2f49] px-8 sm:px-16 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-molca-dark px-8 sm:px-16 lg:hidden"
           >
             <ul className="space-y-3">
               {links.map((link, index) => (

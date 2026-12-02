@@ -127,7 +127,7 @@ export const Proyectos = () => {
                 Lo que construimos, lo que estamos construyendo y lo que viene.
               </p>
             </div>
-            <dl className="grid grid-cols-3 border-l-2 border-molca-accent lg:col-span-5">
+            <dl className="grid grid-cols-3 border-l-2 border-molca-blue lg:col-span-5">
               {summaryStats.map((stat) => (
                 <div key={stat.label} className="flex flex-col px-4 sm:px-6">
                   <dt className="order-2 text-[11px] uppercase tracking-widest text-molca-dark/50">{stat.label}</dt>
@@ -150,7 +150,7 @@ export const Proyectos = () => {
                 onClick={() => setActiveFilter(filter.value)}
                 className={`-mb-px border-b-2 pb-3 text-sm font-semibold uppercase tracking-widest transition-colors ${
                   isActive
-                    ? 'border-molca-accent text-molca-dark'
+                    ? 'border-molca-blue text-molca-dark'
                     : 'border-transparent text-molca-dark/45 hover:text-molca-dark'
                 }`}
               >

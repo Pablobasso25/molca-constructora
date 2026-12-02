@@ -68,7 +68,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
         onClick={() => onSelect()}
         aria-label={`Ver ${project.titulo}`}
         aria-current={isActive}
-        className="group relative block h-full w-full overflow-hidden rounded-xl bg-molca-dark shadow-[0_12px_24px_rgba(13,47,73,0.3)] focus:outline-none focus-visible:ring-4 focus-visible:ring-molca-secondary"
+        className="group relative block h-full w-full overflow-hidden rounded-xl bg-molca-dark shadow-[0_12px_24px_rgba(13,47,73,0.3)] focus:outline-none focus-visible:ring-4 focus-visible:ring-molca-blue"
       >
         <img
           ref={handleImageRef}
@@ -217,7 +217,7 @@ export const CoverflowCarousel = ({ projects, dark = false }) => {
           type="button"
           onClick={goPrev}
           aria-label="Proyecto anterior"
-          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
+          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-blue sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
         >
           <ChevronLeft size={24} />
         </button>
@@ -240,7 +240,7 @@ export const CoverflowCarousel = ({ projects, dark = false }) => {
           type="button"
           onClick={goNext}
           aria-label="Proyecto siguiente"
-          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
+          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-blue sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
         >
           <ChevronRight size={24} />
         </button>
