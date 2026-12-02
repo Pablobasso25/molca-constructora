@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Reveal, RevealLine } from '../ui/Reveal'
-import { TeamScroll } from '../team/TeamScroll'
 
 const pillars = [
   {
@@ -209,17 +208,6 @@ export const AboutSection = () => {
           />
         </div>
         <PillarsBand />
-      </section>
-
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            kicker="Equipo"
-            titleLines={['Nuestro equipo']}
-            text="Las personas que hacen posible cada obra."
-          />
-          <TeamScroll />
-        </div>
       </section>
     </div>
   )
