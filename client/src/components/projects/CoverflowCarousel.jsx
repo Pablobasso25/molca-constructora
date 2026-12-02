@@ -68,7 +68,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
         onClick={() => onSelect()}
         aria-label={`Ver ${project.titulo}`}
         aria-current={isActive}
-        className="group relative block h-full w-full overflow-hidden rounded-xl bg-molca-dark shadow-[0_12px_24px_rgba(13,47,73,0.3)] focus:outline-none focus-visible:ring-4 focus-visible:ring-molca-secondary"
+        className="group relative block h-full w-full overflow-hidden rounded-xl bg-molca-dark shadow-[0_12px_24px_rgba(13,47,73,0.3)] focus:outline-none focus-visible:ring-4 focus-visible:ring-molca-blue"
       >
         <img
           ref={handleImageRef}
@@ -90,7 +90,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="mb-3 inline-block rounded-full bg-molca-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-molca-dark sm:px-4 sm:py-1.5 sm:text-sm">
+          <span className="mb-3 inline-block rounded-full bg-molca-blue px-3 py-1 text-xs font-bold uppercase tracking-wide text-white sm:px-4 sm:py-1.5 sm:text-sm">
             Entregado {project.anio}
           </span>
           <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">{project.titulo}</h3>
@@ -217,7 +217,7 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goPrev}
           aria-label="Proyecto anterior"
-          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
+          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-blue sm:p-4"
         >
           <ChevronLeft size={24} />
         </button>
@@ -238,7 +238,7 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goNext}
           aria-label="Proyecto siguiente"
-          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
+          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-blue sm:p-4"
         >
           <ChevronRight size={24} />
         </button>

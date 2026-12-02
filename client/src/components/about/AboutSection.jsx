@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Reveal, RevealLine } from '../ui/Reveal'
 import { TeamScroll } from '../team/TeamScroll'
-import { ServicesSection } from './ServicesSection'
 
 const pillars = [
   {
@@ -64,23 +63,40 @@ const Pillar = ({ pillar, pillarIndex }) => {
   const numberY = useTransform(scrollYProgress, [0, 1], [48, 0])
 
   return (
-    <div ref={pillarRef}>
-      <div className="h-px w-full bg-white/20">
-        <motion.div
-          className="h-px origin-left bg-molca-blue"
-          style={{ scaleX: reduceMotion ? 1 : lineScale }}
-        />
-      </div>
-      <motion.p
-        className="mt-6 font-display text-6xl font-extralight text-molca-light"
-        style={{ y: reduceMotion ? 0 : numberY }}
+    <div
+      ref={pillarRef}
+      className="relative overflow-hidden border border-white/15 bg-white/5 p-6 sm:p-8"
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-2 -top-4 select-none font-sans text-[9rem] font-black leading-none text-white/[0.04]"
       >
         {pillar.number}
-      </motion.p>
-      <Reveal delay={pillarIndex * 0.1}>
-        <h3 className="mt-5 text-[12px] font-semibold uppercase tracking-widest text-white">{pillar.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-white/70">{pillar.description}</p>
-      </Reveal>
+      </span>
+      <span
+        aria-hidden
+        className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-molca-accent"
+      />
+      <div className="relative z-10">
+        <div className="h-1 w-full bg-white/15">
+          <motion.div
+            className="h-1 origin-left bg-molca-accent"
+            style={{ scaleX: reduceMotion ? 1 : lineScale }}
+          />
+        </div>
+        <motion.p
+          className="mt-6 font-sans text-6xl font-extrabold leading-none text-molca-accent"
+          style={{ y: reduceMotion ? 0 : numberY }}
+        >
+          {pillar.number}
+        </motion.p>
+        <Reveal delay={pillarIndex * 0.1}>
+          <h3 className="mt-6 text-sm font-extrabold uppercase tracking-widest text-white">{pillar.title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            {pillar.description}
+          </p>
+        </Reveal>
+      </div>
     </div>
   )
 }
@@ -90,16 +106,16 @@ const PillarsBand = () => {
   const bandRef = useRef(null)
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: bandRef, offset: ['start end', 'start 0.25'] })
-  const clipPath = useTransform(scrollYProgress, [0, 1], ['inset(0% 5% round 32px)', 'inset(0% 0% round 0px)'])
+  const clipPath = useTransform(scrollYProgress, [0, 1], ['inset(0% 5%)', 'inset(0% 0%)'])
 
   return (
     <motion.div
       ref={bandRef}
-      className="bg-molca-dark py-20"
+      className="bg-molca-dark py-24"
       style={{ clipPath: reduceMotion ? 'none' : clipPath }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar, pillarIndex) => (
             <Pillar key={pillar.number} pillar={pillar} pillarIndex={pillarIndex} />
           ))}
@@ -144,10 +160,10 @@ const SectionHeader = ({ kicker, titleLines, text }) => {
     <>
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="flex items-center gap-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-molca-blue">
+          <p className="flex items-center gap-4 text-[13px] font-extrabold uppercase tracking-[0.3em] text-molca-blue">
             <motion.span
               aria-hidden
-              className="h-px w-8 origin-left bg-molca-blue"
+              className="h-1 w-10 origin-left bg-molca-blue"
               initial={reduceMotion ? false : { scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={headerViewport}
@@ -162,7 +178,7 @@ const SectionHeader = ({ kicker, titleLines, text }) => {
               {kicker}
             </motion.span>
           </p>
-          <h2 className="mt-5 font-display text-4xl font-extralight uppercase leading-[1.05] tracking-wide text-molca-dark md:text-6xl">
+          <h2 className="mt-5 font-sans text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-molca-dark md:text-6xl">
             {titleLines.map((titleLine, lineIndex) => (
               <MaskedLine key={lineIndex} delay={0.3 + lineIndex * 0.14}>
                 {titleLine}
@@ -171,7 +187,7 @@ const SectionHeader = ({ kicker, titleLines, text }) => {
           </h2>
         </div>
         <Reveal delay={0.7}>
-          <p className="max-w-xl text-base leading-relaxed text-gray-600 lg:ml-auto">{text}</p>
+          <p className="max-w-xl text-base leading-relaxed text-slate-600 lg:ml-auto">{text}</p>
         </Reveal>
       </div>
       <div className="mt-10">
@@ -194,8 +210,6 @@ export const AboutSection = () => {
         </div>
         <PillarsBand />
       </section>
-
-      <ServicesSection />
 
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
