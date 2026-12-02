@@ -24,7 +24,9 @@ html.lenis body {
 @layer base {
   body {
     @apply bg-molca-light text-gray-900 font-sans antialiased;
+    /* "clip" no crea contenedor de scroll: con "hidden" el body rompe el position: sticky del hero en mobile. */
     overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
