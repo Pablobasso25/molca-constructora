@@ -1,76 +1,46 @@
-import { ProjectsGrid } from '../components/projects/ProjectsGrid'
+import { DesarrollosHero } from '../components/desarrollos/DesarrollosHero'
+import ProjectPanel from '../components/projects/ProjectPanel'
+import { Reveal } from '../components/ui/Reveal'
+import { desarrollosObras } from '../data/desarrollosObras'
 
-const mockProjects = [
-  {
-    id: 1,
-    titulo: 'GPS - Edificio Comercial',
-    slug: 'gps',
-    tipo: 'comercial',
-    ciudad: 'Salta',
-    estado: 'en obra',
-    descripcion: 'Edificio comercial de alta gama en zona céntrica, con locales comerciales y oficinas.',
-    destacado: true,
-    imagen: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 2,
-    titulo: 'Casas del Río',
-    slug: 'casas-del-rio',
-    tipo: 'vivienda',
-    ciudad: 'Salta',
-    estado: 'entregado',
-    descripcion: 'Barrio privado de casas individuales con pileta y áreas comunes.',
-    destacado: false,
-    imagen: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 3,
-    titulo: 'Dúplex Ventus',
-    slug: 'ventus',
-    tipo: 'vivienda',
-    ciudad: 'Salta',
-    estado: 'en obra',
-    descripcion: 'Dúplex modernos de 2 ambientes con terraza y cochera.',
-    destacado: false,
-    imagen: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 4,
-    titulo: 'Mitre 2695',
-    slug: 'mitre',
-    tipo: 'comercial',
-    ciudad: 'Salta',
-    estado: 'planeado',
-    descripcion: 'Edificio de oficinas y departamentos en calle Mitre.',
-    destacado: false,
-    imagen: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 5,
-    titulo: 'GS01',
-    slug: 'gs01',
-    tipo: 'industrial',
-    ciudad: 'Salta',
-    estado: 'en obra',
-    descripcion: 'Nave industrial de última generación para logística y almacenamiento.',
-    destacado: true,
-    imagen: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    id: 6,
-    titulo: 'Proyecto Osadía',
-    slug: 'osadia',
-    tipo: 'vivienda',
-    ciudad: 'Salta',
-    estado: 'entregado',
-    descripcion: 'Departamentos de 1 y 2 ambientes con amenities.',
-    destacado: false,
-    imagen: 'https://images.unsplash.com/photo-1502672260266-1c1ef1d39b68?auto=format&fit=crop&w=600&q=80',
-  },
-]
+// Escritorio (6 columnas): la primera obra ocupa todo el ancho, las siguientes van de a tres
+// y, si quedan dos sueltas al final, se reparten el ancho para no dejar un hueco.
+const isWide = (index, total) => index > 0 && (total - 1) % 3 === 2 && index >= total - 2
+
+const layoutFor = (index, total) => {
+  if (index === 0) return 'md:col-span-2 lg:col-span-6'
+  return isWide(index, total) ? 'lg:col-span-3' : 'lg:col-span-2'
+}
 
 export const Desarrollos = () => {
-  return <ProjectsGrid projects={mockProjects} />
+  return (
+    <>
+      <DesarrollosHero />
+      <section id="proyectos" className="bg-white pb-24 pt-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:w-[80vw] lg:max-w-none lg:px-0">
+          <Reveal>
+            <div className="mb-12 text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">Portfolio de obras</p>
+              <h2 className="mt-4 bg-gradient-to-br from-molca-dark to-molca-blue bg-clip-text font-display text-3xl font-extrabold text-transparent sm:text-5xl">
+                Nuestras Obras
+              </h2>
+              <div aria-hidden className="mx-auto mt-5 h-[3px] w-20 rounded-full bg-gradient-to-r from-molca-blue to-transparent" />
+              <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 md:text-xl">
+                Conocé nuestros proyectos en construcción y desarrollos inmobiliarios en lanzamiento.
+              </p>
+            </div>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+            {desarrollosObras.map((project, index) => (
+              <div key={project.slug} className={layoutFor(index, desarrollosObras.length)}>
+                <ProjectPanel project={project} index={index} featured={index === 0} wide={isWide(index, desarrollosObras.length)} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }
 
 export default Desarrollos

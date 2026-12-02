@@ -19,8 +19,11 @@ const variants = {
   },
 }
 
-export const CtaPill = ({ children, className = '', variant = 'primary' }) => {
-  const { border, fill, hoverBorder, hoverText, Icon, iconHover } = variants[variant]
+// icon / iconHover (opcionales): permiten cambiar la flecha, por ejemplo una flecha hacia abajo.
+export const CtaPill = ({ children, className = '', variant = 'primary', icon, iconHover: iconHoverOverride }) => {
+  const { border, fill, hoverBorder, hoverText, Icon: variantIcon, iconHover: variantIconHover } = variants[variant]
+  const Icon = icon ?? variantIcon
+  const iconHover = iconHoverOverride ?? variantIconHover
 
   return (
     <span
