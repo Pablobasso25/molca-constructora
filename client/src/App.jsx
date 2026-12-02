@@ -7,7 +7,6 @@ import WhatsAppButton from './landing/components/contact/WhatsAppButton'
 import Home from './pages/Home'
 import Constructora from './pages/Constructora'
 import Desarrollos from './pages/Desarrollos'
-import Proyectos from './pages/Proyectos'
 import Contacto from './pages/Contacto'
 import ProyectoDetalle from './pages/ProyectoDetalle'
 import AdminDashboard from './pages/AdminDashboard'
@@ -42,7 +41,7 @@ export const App = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/constructora" element={<Constructora />} />
-            <Route path="/proyectos" element={<Proyectos />} />
+            <Route path="/proyectos" element={<Navigate to="/desarrollos" replace />} />
             <Route path="/desarrollos" element={<Desarrollos />} />
             <Route path="/nosotros" element={<Navigate to="/#nosotros" replace />} />
             <Route path="/contacto" element={<Contacto />} />

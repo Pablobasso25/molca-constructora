@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView, useReducedMotion } from 'framer-motion'
-import { FileText, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
+import { CtaPill } from '../ui/CtaPill'
 import { SpecialtySection } from '../ui/SpecialtySection'
 import { areas } from '../about/ServicesSection'
 import logoLadrillos from '../../assets/imgLogos/LogoConstructoraLadrillos.png'
@@ -82,16 +83,17 @@ export const ConstructoraIntro = () => {
             residenciales que combinan calidad constructiva, diseño funcional y una visión integral
             del entorno.
           </p>
-          {/* Se abre en una pestaña nueva, igual que "Ver Brochure" en las fichas de la landing */}
-          <a
-            href="/pdf/MOLCA-Constructora_2026_low.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border-2 border-white/50 px-7 py-3 font-display text-sm font-extrabold uppercase tracking-widest text-white transition hover:border-molca-blue hover:bg-molca-blue focus-visible:ring-4 focus-visible:ring-molca-blue/60"
-          >
-            <FileText aria-hidden className="h-5 w-5" />
-            Ver brochure
-          </a>
+          {/* Se abre en una pestaña nueva, igual que "Ver brochure" del Home */}
+          <div className="mt-8 sm:mt-10">
+            <a
+              href="/pdf/MOLCA-Constructora_2026_low.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-block focus:outline-none"
+            >
+              <CtaPill variant="secondary">Ver brochure</CtaPill>
+            </a>
+          </div>
         </Reveal>
       </div>
 

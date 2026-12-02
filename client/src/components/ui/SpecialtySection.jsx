@@ -6,7 +6,7 @@ const gradientText = 'bg-gradient-to-br from-white to-molca-blue bg-clip-text te
 
 // Igual que en el Home: la foto se enciende y la descripción se despliega al pasar el mouse o
 // enfocar con el teclado. En pantallas táctiles la descripción queda siempre visible.
-const SpecialtyCard = ({ service, number, index, className }) => {
+const SpecialtyCard = ({ service, number, index, className, showDescription }) => {
   const reduceMotion = useReducedMotion()
   return (
     <motion.li
@@ -43,13 +43,15 @@ const SpecialtyCard = ({ service, number, index, className }) => {
           <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-snug tracking-wide text-white sm:text-2xl">
             {service.title}
           </h3>
-          <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-focus:grid-rows-[1fr]">
-            <div className="overflow-hidden">
-              <p className="whitespace-pre-line pt-3 text-base font-medium leading-relaxed text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:text-lg">
-                {service.description}
-              </p>
+          {showDescription && (
+            <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-focus:grid-rows-[1fr]">
+              <div className="overflow-hidden">
+                <p className="whitespace-pre-line pt-3 text-base font-medium leading-relaxed text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)] sm:text-lg">
+                  {service.description}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </article>
     </motion.li>
@@ -58,7 +60,7 @@ const SpecialtyCard = ({ service, number, index, className }) => {
 
 // Sección de tarjetas con foto (Constructora y Desarrolladora): ícono de la unidad de negocio
 // de fondo, título y una tarjeta por servicio.
-export const SpecialtySection = ({ services, logo, kicker, title, logoOpacity = 0.08 }) => (
+export const SpecialtySection = ({ services, logo, kicker, title, logoOpacity = 0.08, showDescription = true }) => (
   <div className="relative overflow-hidden bg-molca-dark">
     {/* Ícono de la unidad de negocio de fondo, a la izquierda y muy sutil */}
     <img
@@ -84,6 +86,7 @@ export const SpecialtySection = ({ services, logo, kicker, title, logoOpacity = 
             service={service}
             number={String(index + 1).padStart(2, '0')}
             index={index}
+            showDescription={showDescription}
             // Escritorio: 3 tarjetas arriba y 2 más anchas abajo
             className={index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}
           />

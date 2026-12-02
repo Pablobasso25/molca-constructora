@@ -1,5 +1,6 @@
-import { ArrowDown, FileText } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
+import { CtaPill } from '../ui/CtaPill'
 import { SpecialtySection } from '../ui/SpecialtySection'
 import logoPlano from '../../assets/imgLogos/LogoDesarrolladoraPlano.png'
 import { mitreProject } from '../../landing/components/projects/mitre/data'
@@ -48,9 +49,6 @@ const formasDeInvertir = [
 // Brochure general de Desarrollos (todavía no existe el PDF: hay que copiarlo en client/public/pdf).
 const brochureUrl = '/pdf/MOLCA-Desarrollos.pdf'
 
-const buttonClass =
-  'inline-flex items-center gap-2 rounded-full border-2 border-white/50 px-7 py-3 font-display text-sm font-extrabold uppercase tracking-widest text-white transition hover:border-molca-blue hover:bg-molca-blue focus-visible:ring-4 focus-visible:ring-molca-blue/60'
-
 const goToProjects = () => {
   document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' })
 }
@@ -76,15 +74,14 @@ export const DesarrollosHero = () => (
           <p className="mx-auto mt-7 max-w-3xl text-lg font-medium leading-relaxed text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.85)] sm:text-xl">
             Proyectos de todas las escalas para invertir con confianza. MOLCA Desarrollos nace para transformar nuestra experiencia en proyectos propios y abrirlos a quienes quieran invertir con nosotros.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button type="button" onClick={goToProjects} className={buttonClass}>
-              Ver nuestras obras
-              <ArrowDown aria-hidden className="h-5 w-5" />
+          {/* Mismos botones que el Home: cuadrados, con relleno que barre al pasar el mouse */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
+            <button type="button" onClick={goToProjects} className="group inline-block focus:outline-none">
+              <CtaPill icon={ArrowDown} iconHover="group-hover:translate-y-1.5">Ver obras</CtaPill>
             </button>
-            {/* Se abre en una pestaña nueva, igual que en Constructora */}
-            <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className={buttonClass}>
-              <FileText aria-hidden className="h-5 w-5" />
-              Ver brochure
+            {/* Se abre en una pestaña nueva, igual que en el Home */}
+            <a href={brochureUrl} target="_blank" rel="noopener noreferrer" className="group inline-block focus:outline-none">
+              <CtaPill variant="secondary">Ver brochure</CtaPill>
             </a>
           </div>
         </Reveal>
@@ -95,6 +92,7 @@ export const DesarrollosHero = () => (
       services={formasDeInvertir}
       logo={logoPlano}
       logoOpacity={0.05}
+      showDescription={false}
       kicker="Elegí cómo invertir"
       title="Una escala para cada inversor"
     />
