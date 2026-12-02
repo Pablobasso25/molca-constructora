@@ -1,3 +1,4 @@
+import { DesarrollosHero } from '../components/desarrollos/DesarrollosHero'
 import { ProjectsGrid } from '../components/projects/ProjectsGrid'
 
 const mockProjects = [
@@ -70,7 +71,12 @@ const mockProjects = [
 ]
 
 export const Desarrollos = () => {
-  return <ProjectsGrid projects={mockProjects} />
+  return (
+    <>
+      <DesarrollosHero />
+      <ProjectsGrid projects={mockProjects} />
+    </>
+  )
 }
 
 export default Desarrollos

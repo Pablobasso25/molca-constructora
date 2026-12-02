@@ -12,7 +12,7 @@ const entranceStagger = 0.09
 const entranceSettleMs = 1600
 const imagesReadyFallbackMs = 3000
 const imageWidths = [480, 800, 1200]
-const imageSizes = '(min-width: 1024px) 440px, (min-width: 640px) 340px, 250px'
+const imageSizes = '(min-width: 1024px) 480px, (min-width: 640px) 370px, 270px'
 const springTransition = { type: 'spring', stiffness: 300, damping: 32, mass: 0.8 }
 
 const getCircularOffset = (index, activeIndex, total) => {
@@ -42,7 +42,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
 
   return (
     <motion.li
-      className="absolute inset-0 m-auto h-[calc(100%-2rem)] w-[250px] list-none sm:w-[340px] lg:w-[440px]"
+      className="absolute inset-0 m-auto h-[calc(100%-2rem)] w-[270px] list-none sm:w-[370px] lg:w-[480px]"
       style={{
         transformPerspective: 900,
         pointerEvents: isVisible ? 'auto' : 'none',
@@ -90,7 +90,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="mb-3 inline-block rounded-full bg-molca-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-molca-dark sm:px-4 sm:py-1.5 sm:text-sm">
+          <span className="mb-3 inline-block rounded-full bg-molca-blue px-3 py-1 text-xs font-bold uppercase tracking-wide text-white sm:px-4 sm:py-1.5 sm:text-sm">
             Entregado {project.anio}
           </span>
           <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">{project.titulo}</h3>
@@ -101,7 +101,7 @@ const CoverflowItem = ({ project, offset, onSelect, onImageLoaded, reduceMotion,
   )
 }
 
-export const CoverflowCarousel = ({ projects }) => {
+export const CoverflowCarousel = ({ projects, dark = false }) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const reduceMotion = useReducedMotion()
   const containerRef = useRef(null)
@@ -187,7 +187,7 @@ export const CoverflowCarousel = ({ projects }) => {
     >
       <div className="relative overflow-hidden">
         <motion.ul
-          className="relative m-0 h-[380px] cursor-grab touch-pan-y overflow-hidden p-0 active:cursor-grabbing sm:h-[460px] lg:h-[min(520px,calc(100svh-260px))] lg:min-h-[400px]"
+          className="relative m-0 h-[410px] cursor-grab touch-pan-y overflow-hidden p-0 active:cursor-grabbing sm:h-[500px] lg:h-[min(570px,calc(100svh-250px))] lg:min-h-[430px]"
           style={{ perspective: 1200 }}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
@@ -208,8 +208,8 @@ export const CoverflowCarousel = ({ projects }) => {
           ))}
         </motion.ul>
         {/* Degradados de borde: reemplazan al mask-image, que obligaba a recomponer todo en cada frame */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-[200] w-[18%] bg-gradient-to-r from-molca-light to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-[200] w-[18%] bg-gradient-to-l from-molca-light to-transparent" />
+        <div className={`pointer-events-none absolute inset-y-0 left-0 z-[200] w-[18%] bg-gradient-to-r ${dark ? 'from-molca-dark' : 'from-molca-light'} to-transparent`} />
+        <div className={`pointer-events-none absolute inset-y-0 right-0 z-[200] w-[18%] bg-gradient-to-l ${dark ? 'from-molca-dark' : 'from-molca-light'} to-transparent`} />
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-6">
@@ -217,7 +217,7 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goPrev}
           aria-label="Proyecto anterior"
-          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
+          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
         >
           <ChevronLeft size={24} />
         </button>
@@ -229,7 +229,9 @@ export const CoverflowCarousel = ({ projects }) => {
               onClick={() => goTo(index)}
               aria-label={`Ir a ${project.titulo}`}
               className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
-                index === activeIndex ? 'w-8 bg-molca-dark' : 'w-2 bg-molca-dark/25'
+                index === activeIndex
+                  ? `w-8 ${dark ? 'bg-molca-blue' : 'bg-molca-dark'}`
+                  : `w-2 ${dark ? 'bg-white/25' : 'bg-molca-dark/25'}`
               }`}
             />
           ))}
@@ -238,7 +240,7 @@ export const CoverflowCarousel = ({ projects }) => {
           type="button"
           onClick={goNext}
           aria-label="Proyecto siguiente"
-          className="rounded-full border border-molca-dark/30 p-3 text-molca-dark transition hover:bg-molca-dark hover:text-white focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4"
+          className={`rounded-full border p-3 transition focus-visible:ring-4 focus-visible:ring-molca-secondary sm:p-4 ${dark ? 'border-white/30 text-white hover:bg-molca-blue' : 'border-molca-dark/30 text-molca-dark hover:bg-molca-dark hover:text-white'}`}
         >
           <ChevronRight size={24} />
         </button>
