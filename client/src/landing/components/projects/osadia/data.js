@@ -61,6 +61,13 @@ const OSLogo = getImageUrl(
 
 export const osadiaProject = {
   id: 5,
+  slug: "osadia",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Residencial",
+    unidades: "3 casas",
+    superficie: "113 m² cada una",
+  },
   name: "Proyecto Osadía",
   location: "La Ciénega, San Lorenzo | Salta",
   status: "EN OBRA",

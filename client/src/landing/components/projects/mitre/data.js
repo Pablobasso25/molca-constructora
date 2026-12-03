@@ -80,6 +80,13 @@ const LogoEM = getImageUrl(
 
 export const mitreProject = {
   id: 3,
+  slug: "mitre",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Residencial",
+    unidades: "18 departamentos",
+    superficie: "36,88 a 86,25 m²",
+  },
   name: "Mitre 2695",
   location: "Salta Capital",
   status: "EN DESARROLLO",

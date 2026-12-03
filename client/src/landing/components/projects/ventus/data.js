@@ -42,6 +42,13 @@ const LogoDL = getImageUrl(
 
 export const ventusProject = {
   id: 2,
+  slug: "ventus",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Residencial",
+    unidades: "4 dúplex",
+    superficie: "87,37 m² cada uno",
+  },
   name: "Dúplex Ventus",
   location: "Salta Capital",
   status: "EN OBRA",
