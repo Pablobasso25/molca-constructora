@@ -1,0 +1,4 @@
+# Cloudflare Pages (Vercel y Apache ignoran este archivo).
+# La ficha de cada obra (/desarrollos/<slug>) es otra página: desarrollo.html.
+# Se apunta a /desarrollo (sin .html) porque Cloudflare quita la extensión de las páginas.
+/desarrollos/*  /desarrollo  200
