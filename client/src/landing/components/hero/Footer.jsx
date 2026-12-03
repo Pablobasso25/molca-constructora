@@ -57,7 +57,7 @@ export const Footer = () => {
           <div className="footer-brand-col">
             <img
               src="/img/molca1.png"
-              alt="Molca Desarrolladora"
+              alt="Molca Desarrollos"
               className="footer-logo"
               loading="lazy"
               decoding="async"
@@ -102,7 +102,7 @@ export const Footer = () => {
         <div className="footer-bottom-row">
           <div className="footer-texts">
             <p className="footer-copyright">
-              &copy; {currentYear} Molca Desarrolladora. Todos los derechos
+              &copy; {currentYear} Molca Desarrollos. Todos los derechos
               reservados.
             </p>
             <a
