@@ -2,7 +2,7 @@ import Plans from "../plans/Plans";
 import Location from "../location/Location";
 
 // Vista estándar de detalle (Plans + mapa). Es el fallback que usa
-// Projects.jsx cuando un proyecto no tiene vista registrada en projectViews.js.
+// registry.js cuando un proyecto no tiene vista propia.
 export const StandardProjectView = ({ project, onBack }) => {
   return (
     <div className="projects-container">

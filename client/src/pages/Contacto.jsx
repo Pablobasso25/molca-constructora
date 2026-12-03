@@ -94,7 +94,7 @@ export const Contacto = () => {
           <div className="lg:col-span-8">
             <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="col-span-2">
+                <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">Nombre completo</label>
                   <input
                     type="text"
@@ -126,7 +126,7 @@ export const Contacto = () => {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
                   <textarea
                     name="mensaje"
@@ -137,7 +137,7 @@ export const Contacto = () => {
                     required
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">Proyecto de interés</label>
                   <select
                     name="proyecto"
