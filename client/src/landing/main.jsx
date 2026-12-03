@@ -1,4 +1,4 @@
-// Entrada de desarrollo.html: la ficha de cada obra, tal como en la landing.
+// Entrada de desarrollo.html, que se sirve en /desarrollos/<slug>: la ficha de cada obra, tal como en la landing.
 // Es una página aparte a propósito: así no se mezcla con Tailwind ni con los estilos del sitio.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
