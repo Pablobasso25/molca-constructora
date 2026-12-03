@@ -39,6 +39,14 @@ const GS01_LOGO = getImageUrl(
 
 export const gs01Project = {
   id: 6,
+  slug: "gs01",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Comercial",
+    unidades: "1 nave multiuso",
+    superficie: "148,95 m² cubiertos",
+  },
+  viewBrochureOnline: true,
   name: "GS01",
   location: "Barrio Septiembre, San Lorenzo Chico | Salta",
   status: "PRÓXIMAMENTE",

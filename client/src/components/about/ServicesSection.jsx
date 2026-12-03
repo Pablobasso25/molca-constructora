@@ -52,7 +52,7 @@ export const areas = [
     ],
   },
   {
-    name: "Desarrolladora",
+    name: "Desarrollos",
     to: "/desarrollos",
     logo: LogoDesarrolladora,
     description:

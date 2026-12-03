@@ -36,6 +36,9 @@ export const ProyectoDetalle = () => {
     </section>
   )
 
+  // La API puede devolver la descripción vacía (null): no mostramos nada en ese caso.
+  const descripcion = project.descripcion || ''
+
   return (
     <section className="py-20 bg-gray-50">
       <nav className="max-w-7xl mx-auto px-4 mb-8">
@@ -78,12 +81,18 @@ export const ProyectoDetalle = () => {
             <h1 className="text-3xl font-bold text-molca-dark mb-4">{project.titulo}</h1>
             <div className="flex items-center gap-4 text-gray-600 mb-6">
               <span>{project.ciudad}</span>
-              <span className="w-px h-4 bg-gray-300 mx-2"></span>
-              <span>{project.descripcion.substring(0, 50)}...</span>
+              {descripcion && (
+                <>
+                  <span className="w-px h-4 bg-gray-300 mx-2"></span>
+                  <span>{descripcion.length > 50 ? `${descripcion.substring(0, 50)}...` : descripcion}</span>
+                </>
+              )}
             </div>
-            <p className="text-gray-600 leading-relaxed mb-8">
-              {project.descripcion}
-            </p>
+            {descripcion && (
+              <p className="text-gray-600 leading-relaxed mb-8">
+                {descripcion}
+              </p>
+            )}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-molca-primary mt-0.5 flex-shrink-0" />

@@ -31,7 +31,7 @@ export const ProjectPanel = ({ project, index, featured = false, wide = false })
   return (
     <Reveal delay={featured ? 0 : (index % 3) * 0.08}>
       <a
-        href={`/desarrollo.html?obra=${project.slug}`}
+        href={`/desarrollos/${project.slug}`}
         aria-label={`Ver ${project.titulo}`}
         className={`group relative block w-full overflow-hidden bg-molca-dark ${shape}`}
       >

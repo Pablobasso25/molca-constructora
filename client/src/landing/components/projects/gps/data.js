@@ -69,6 +69,14 @@ const GPS20 = getImageUrl("");
 
 export const gpsProject = {
   id: 4,
+  slug: "gps",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Comercial y logístico",
+    unidades: "16 locales y 28 depósitos",
+    superficie: "Desde 109 m²",
+  },
+  viewBrochureOnline: true,
   name: "GPS - Green Park Storage",
   location: "Salta Capital",
   status: "LANZAMIENTO 2026",

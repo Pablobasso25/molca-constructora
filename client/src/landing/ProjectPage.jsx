@@ -6,22 +6,17 @@ import { Navbar } from './components/navbar/Navbar'
 import { HeroInfoCard } from './components/ui/HeroInfoCard'
 import { Footer } from './components/hero/Footer'
 import { WhatsAppButton } from './components/contact/WhatsAppButton'
-import { projectsData } from './components/projects/projectsData'
-import { projectViews } from './components/projects/projectViews'
+import { projectsData, getProjectView } from './components/projects/registry'
 import './components/projects/Projects.css'
 
-// Nombre en la dirección (desarrollo.html?obra=...) -> tema del proyecto.
-const themeBySlug = {
-  gps: 'theme-gps',
-  gs01: 'theme-gs01',
-  'casas-del-rio': 'theme-casadelrio',
-  ventus: 'theme-duplex',
-  mitre: 'theme-mitre',
-  osadia: 'theme-osadia',
+// La obra se identifica por su "slug" (definido en data.js de cada proyecto).
+// Dirección: /desarrollos/<slug>. También se acepta el formato viejo desarrollo.html?obra=<slug>.
+const getSlug = () => {
+  const match = window.location.pathname.match(/^\/desarrollos\/([^/]+)/)
+  return match ? decodeURIComponent(match[1]) : new URLSearchParams(window.location.search).get('obra')
 }
-
-const slug = new URLSearchParams(window.location.search).get('obra')
-const project = projectsData.find((item) => item.themeClass === themeBySlug[slug])
+const slug = getSlug()
+const project = projectsData.find((item) => item.slug === slug)
 
 const goToList = () => window.location.assign('/desarrollos')
 
@@ -68,7 +63,7 @@ export const ProjectPage = () => {
 
   if (!project) return null
 
-  const View = projectViews[project.themeClass]
+  const View = getProjectView(project.slug)
   const noPadding = project.themeClass === 'theme-gps' || project.themeClass === 'theme-gs01'
 
   return (

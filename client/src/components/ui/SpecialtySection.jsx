@@ -58,7 +58,7 @@ const SpecialtyCard = ({ service, number, index, className, showDescription }) =
   )
 }
 
-// Sección de tarjetas con foto (Constructora y Desarrolladora): ícono de la unidad de negocio
+// Sección de tarjetas con foto (Constructora y Desarrollos): ícono de la unidad de negocio
 // de fondo, título y una tarjeta por servicio.
 export const SpecialtySection = ({ services, logo, kicker, title, logoOpacity = 0.08, showDescription = true }) => (
   <div className="relative overflow-hidden bg-molca-dark">

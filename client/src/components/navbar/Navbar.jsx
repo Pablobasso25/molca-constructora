@@ -6,7 +6,7 @@ import LogoMolca from '../../../public/img/molca1.png'
 const links = [
   { to: '/', label: 'Inicio' },
   { to: '/constructora', label: 'Constructora' },
-  { to: '/desarrollos', label: 'Desarrolladora' },
+  { to: '/desarrollos', label: 'Desarrollos' },
   { to: '/#nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]

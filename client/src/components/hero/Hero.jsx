@@ -51,7 +51,7 @@ const sections = {
     brochure: "/pdf/MOLCA-Constructora_2026_low.pdf",
   },
   right: {
-    label: "Desarrolladora",
+    label: "Desarrollos",
     kicker: "Emprendimientos para inversores",
     to: "/desarrollos",
     title: ["EMPRENDIMIENTOS", "PARA", "INVERSORES"],

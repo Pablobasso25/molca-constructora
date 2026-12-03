@@ -1,0 +1,10 @@
+# Apache (VPS). Se copia a dist/ al hacer build.
+RewriteEngine On
+
+# Ficha de cada obra: /desarrollos/<slug> -> desarrollo.html
+RewriteRule ^desarrollos/[^/]+/?$ /desarrollo.html [L]
+
+# Resto del sitio (React Router): si no es un archivo real, devolver index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]

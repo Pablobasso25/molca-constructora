@@ -89,6 +89,13 @@ const LogoCR = getImageUrl(
 
 export const casasDelRioProject = {
   id: 1,
+  slug: "casas-del-rio",
+  // Datos de la tarjeta en /desarrollos (grilla de obras).
+  card: {
+    tipo: "Residencial",
+    unidades: "3 casas",
+    superficie: "126 a 150,8 m²",
+  },
   name: "Casas del Río",
   location: "San Lorenzo | Salta",
   status: "EN OBRA",
