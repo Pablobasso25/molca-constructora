@@ -68,7 +68,7 @@ export const DesarrollosHero = () => (
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 pb-14 pt-28 text-center sm:px-6 lg:px-8 lg:pt-32">
         <Reveal>
           <h1 className="bg-gradient-to-br from-white via-white to-[#8fb0e8] bg-clip-text font-display text-[2.6rem] font-extrabold leading-tight text-transparent min-[420px]:text-5xl drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
-            Desarrolladora
+            Desarrollos
           </h1>
           <div aria-hidden className="mx-auto mt-5 h-[3px] w-20 rounded-full bg-gradient-to-r from-molca-blue to-transparent" />
           <p className="mx-auto mt-7 max-w-3xl text-lg font-medium leading-relaxed text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.85)] sm:text-xl">
