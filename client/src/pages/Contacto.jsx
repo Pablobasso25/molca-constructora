@@ -1,182 +1,438 @@
-import { useState } from 'react'
-import { leadService, whatsappService } from '../services/api'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Briefcase,
+} from "lucide-react";
+import { leadService, whatsappService } from "../services/api";
+import { Reveal } from "../components/ui/Reveal";
+import { PhotoBackdrop } from "../components/ui/PhotoBackdrop";
+import { getImageUrl } from "../landing/utils/cloudinary";
+
+const heroImage = getImageUrl(
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1800/RESIDENCIAL_tr4rh9.jpg",
+);
+
+const WHATSAPP_NUMBER = "543872506871";
+
+const contactoInfo = [
+  {
+    icon: Phone,
+    label: "Teléfono",
+    value: "+54 9 3874 12-4191",
+    href: "tel:+5493874124191",
+  },
+  {
+    icon: Phone,
+    label: "Teléfono",
+    value: "+54 9 3876 14-1998",
+    href: "tel:+5493876141998",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "info@molcaconstructora.com.ar",
+    href: "mailto:info@molcaconstructora.com.ar",
+  },
+  {
+    icon: MapPin,
+    label: "Dirección",
+    value: "Ruta Provincial 99 Km 3,5, Salta",
+  },
+];
+
+const redes = [
+  {
+    icon: Instagram,
+    label: "Instagram",
+    href: "https://www.instagram.com/molcaconstructora/",
+  },
+  {
+    icon: Facebook,
+    label: "Facebook",
+    href: "https://www.facebook.com/constructoramolca/",
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/molca/",
+  },
+];
+
+const tiposDeConsulta = [
+  {
+    id: "constructora",
+    title: "Constructora",
+    hint: "Quiero cotizar una obra",
+  },
+  {
+    id: "desarrollos",
+    title: "Desarrollos",
+    hint: "Quiero invertir o comprar",
+  },
+];
+
+const tiposDeObra = [
+  "Movimiento de suelos",
+  "Hormigones",
+  "Arquitectura",
+  "Ingeniería",
+  "Topografía",
+  "Otro",
+];
+const proyectos = [
+  "GPS",
+  "Casas del Río",
+  "Dúplex Ventus",
+  "Mitre 2695",
+  "GS01",
+  "Osadía",
+];
+
+const emptyForm = { nombre: "", email: "", telefono: "", mensaje: "" };
+
+// Campo con línea inferior y etiqueta que sube al escribir (la etiqueta depende del placeholder vacío).
+const Field = ({ id, label, as: Tag = "input", ...props }) => (
+  <div className="relative">
+    <Tag
+      id={id}
+      name={id}
+      placeholder=" "
+      className="peer block w-full resize-none border-0 border-b border-white/30 bg-transparent px-0 pb-2 pt-6 text-white outline-none transition-colors focus:border-molca-accent"
+      {...props}
+    />
+    <label
+      htmlFor={id}
+      className="pointer-events-none absolute left-0 top-5 origin-left text-white/55 transition-all duration-200 peer-focus:top-0 peer-focus:scale-75 peer-focus:text-molca-accent peer-[&:not(:placeholder-shown)]:top-0 peer-[&:not(:placeholder-shown)]:scale-75"
+    >
+      {label}
+    </label>
+    <span
+      aria-hidden
+      className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-molca-accent transition-transform duration-300 peer-focus:scale-x-100"
+    />
+  </div>
+);
+
+// Opción seleccionable. Si se vuelve a tocar la elegida, se deselecciona.
+const Chip = ({ active, onClick, children }) => (
+  <button
+    type="button"
+    aria-pressed={active}
+    onClick={onClick}
+    className={`rounded-sm border px-4 py-2 text-sm font-semibold transition-colors ${
+      active
+        ? "border-molca-blue bg-molca-blue text-white"
+        : "border-white/20 text-white/75 hover:border-white/50 hover:text-white"
+    }`}
+  >
+    {children}
+  </button>
+);
 
 export const Contacto = () => {
-  const [formData, setFormData] = useState({
-    nombre: '',
-    email: '',
-    telefono: '',
-    mensaje: '',
-    proyecto: '',
-  })
-  const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [formData, setFormData] = useState(emptyForm);
+  const [tipo, setTipo] = useState("constructora");
+  const [detalle, setDetalle] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (event) => {
-    setFormData({ ...formData, [event.target.name]: event.target.value })
-  }
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+  };
 
   const handleSubmit = async (event) => {
-    event.preventDefault()
-    setSending(true)
+    event.preventDefault();
+    setSending(true);
+    setError("");
     try {
-      await leadService.create(formData)
-      setSent(true)
-      setFormData({ nombre: '', email: '', telefono: '', mensaje: '', proyecto: '' })
-    } catch (error) {
-      alert('Error al enviar el mensaje. Intentá de nuevo.')
+      // El backend guarda un solo campo "proyecto": ahí viaja el tipo de consulta y el detalle elegido.
+      const proyecto =
+        tipo === "constructora"
+          ? `Constructora${detalle ? ` - ${detalle}` : ""}`
+          : detalle || "Desarrollos";
+      await leadService.create({ ...formData, proyecto });
+      setSent(true);
+      setFormData(emptyForm);
+      setDetalle("");
+    } catch (submitError) {
+      setError(
+        "No pudimos enviar el mensaje. Intentá de nuevo en unos minutos.",
+      );
     } finally {
-      setSending(false)
+      setSending(false);
     }
-  }
+  };
 
-  const trackWhatsApp = (projectId) => {
-    whatsappService.trackClick({ projectId, type: 'specific' })
-    window.open(`https://wa.me/543871234567?text=Hola MOLCA, me interesa el proyecto ${projectId}`, '_blank')
-  }
+  const changeTipo = (nextTipo) => {
+    setTipo(nextTipo);
+    setDetalle("");
+  };
 
-  const contactoInfo = [
-    { icon: <Phone className="w-5 h-5" />, label: 'Teléfono', value: '+54 387 123-4567', href: 'tel:+543871234567' },
-    { icon: <Mail className="w-5 h-5" />, label: 'Email', value: 'info@molcaconstructora.com.ar', href: 'mailto:info@molcaconstructora.com.ar' },
-    { icon: <MapPin className="w-5 h-5" />, label: 'Dirección', value: 'Av. Principal 123, Salta, Argentina', href: '#' },
-  ]
-
-  if (sent) {
-    return (
-      <section className="py-20 text-center">
-        <div className="max-w-xl mx-auto px-4">
-          <div className="bg-green-100 border border-green-200 text-green-800 px-6 py-8 rounded-xl inline-block">
-            <Send className="w-12 h-12 mb-4" />
-            <h3 className="text-xl font-bold mb-2">Mensaje enviado</h3>
-            <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
-          </div>
-          <button onClick={() => setSent(false)} className="mt-6 text-molca-primary font-semibold hover:underline">
-            Enviar otro mensaje
-          </button>
-        </div>
-      </section>
-    )
-  }
+  const openWhatsApp = () => {
+    whatsappService.trackClick({ projectId: "general", type: "general" });
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola MOLCA, quisiera hacer una consulta.")}`,
+      "_blank",
+    );
+  };
 
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="section-title">Contactanos</h2>
-          <p className="section-subtitle">
-            Envíanos tu consulta y un asesor se pondrá en contacto contigo a la brevedad.
+    <section className="relative isolate min-h-screen overflow-hidden bg-molca-dark text-white">
+      <PhotoBackdrop src={heroImage} />
+
+      <div className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8 lg:pt-32">
+        <Reveal className="text-center">
+          {/* <h1 className="bg-gradient-to-br from-white via-white to-[#8fb0e8] bg-clip-text font-display text-5xl font-extrabold leading-tight text-transparent drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
+            Contacto
+          </h1>
+          <div
+            aria-hidden
+            className="mx-auto mt-5 h-[3px] w-20 rounded-full bg-gradient-to-r from-molca-blue to-transparent"
+          /> */}
+          <p className="mx-auto mt-0 max-w-2xl text-lg font-medium leading-relaxed text-white/90 sm:text-xl">
+            Envianos tu consulta y un asesor se pondrá en contacto con vos a la
+            brevedad.
           </p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4 space-y-6">
-            <h3 className="text-xl font-bold text-molca-dark">Información de Contacto</h3>
-            {contactoInfo.map((item, itemIndex) => (
-              <div key={itemIndex} className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-molca-primary/10 rounded-lg flex items-center justify-center text-molca-primary flex-shrink-0">
-                  {item.icon}
-                </div>
-                <div>
-                  <p className="font-semibold text-molca-dark">{item.label}</p>
-                  <a href={item.href} className="text-gray-600 hover:text-molca-primary transition-colors">{item.value}</a>
-                </div>
-              </div>
-            ))}
-            <div className="pt-6">
-              <p className="font-semibold text-molca-dark mb-2">Seguinos</p>
-              <div className="flex gap-4">
-                <a href="#" className="text-gray-400 hover:text-molca-primary">Instagram</a>
-                <a href="#" className="text-gray-400 hover:text-molca-primary">Facebook</a>
-                <a href="#" className="text-gray-400 hover:text-molca-primary">LinkedIn</a>
-              </div>
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Nombre completo</label>
-                  <input
-                    type="text"
-                    name="nombre"
-                    value={formData.nombre}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
-                  <input
-                    type="tel"
-                    name="telefono"
-                    value={formData.telefono}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
-                  <textarea
-                    name="mensaje"
-                    value={formData.mensaje}
-                    onChange={handleChange}
-                    rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
-                    required
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Proyecto de interés</label>
-                  <select
-                    name="proyecto"
-                    value={formData.proyecto}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-molca-primary focus:border-molca-primary outline-none"
-                  >
-                    <option value="">Seleccioná un proyecto</option>
-                    <option value="GPS">GPS - Edificio Comercial</option>
-                    <option value="Casas del Río">Casas del Río</option>
-                    <option value="Dúplex Ventus">Dúplex Ventus</option>
-                    <option value="Mitre 2695">Mitre 2695</option>
-                    <option value="GS01">GS01</option>
-                    <option value="Osadía">Proyecto Osadía</option>
-                  </select>
+        </Reveal>
+
+        <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-4">
+            <div className="h-full rounded-sm border border-white/10 bg-black/35 p-7 backdrop-blur-md">
+              <h2 className="font-display text-xs font-extrabold uppercase tracking-[0.25em] text-[#8fb0e8]">
+                Información de contacto
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {contactoInfo.map(({ icon: Icon, label, value, href }) => (
+                  <li key={value} className="flex items-start gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-molca-blue/50 bg-molca-blue/15 text-[#8fb0e8]">
+                      <Icon aria-hidden className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-widest text-white/50">
+                        {label}
+                      </p>
+                      {href ? (
+                        <a
+                          href={href}
+                          className="break-words text-white/90 transition-colors hover:text-white"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <p className="text-white/90">{value}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-white/50">
+                  Seguinos
+                </p>
+                <div className="mt-3 flex gap-3">
+                  {redes.map(({ icon: Icon, label, href }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white/80 transition-colors hover:border-white hover:bg-white hover:text-molca-dark"
+                    >
+                      <Icon aria-hidden className="h-5 w-5" />
+                    </a>
+                  ))}
                 </div>
               </div>
-              <button
-                type="submit"
-                disabled={sending}
-                className="btn-primary w-full py-4"
+
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="text-md text-medium text-white/80">
+                  ¿Preferís escribirnos por WhatsApp?
+                </p>
+                <button
+                  type="button"
+                  onClick={openWhatsApp}
+                  className="mt-3 inline-flex items-center gap-2 rounded-sm bg-molca-whatsapp px-6 py-3 text-sm font-extrabold uppercase tracking-widest text-zinc-950 transition-colors hover:bg-emerald-600"
+                >
+                  WhatsApp general
+                </button>
+              </div>
+
+              <Link
+                to="/trabaja-con-nosotros"
+                className="mt-8 flex items-center gap-3 rounded-sm border border-white/15 px-4 py-3 text-sm text-white/80 transition-colors hover:border-white/60 hover:text-white"
               >
-                {sending ? 'Enviando...' : 'Enviar Mensaje'}
-              </button>
-            </form>
-          </div>
-        </div>
-        <div className="mt-16 text-center">
-          <p className="text-gray-600 text-sm mb-4">¿Prefieres escribirnos por WhatsApp?</p>
-          <div className="flex justify-center gap-4">
-            <button onClick={() => trackWhatsApp('general')} className="flex items-center gap-2 bg-molca-whatsapp hover:bg-molca-whatsappDark text-white px-6 py-3 rounded-lg font-semibold transition-colors">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-4.4-3.6-8-8-8-1.7 0-3.2.5-4.5 1.3L2 23l4.1-1.3c.8-1.3 1.3-2.8 1.3-4.5 0-4.4-3.6-8-8-8S2 1.6 2 6c0 3.9 2.8 7.1 6.5 7.9l.1-.1c1.5-.2 3-.5 4.3-1.4 2.2-1.5 3.2-3.9 2.3-6.2-.2-.8-.2-1.7 0-2.5.2-.6.4-1.2.8-1.7 1-1.4 2.5-1.9 4.1-1.4 2.4.7 4.2 2.8 4.2 5.3 0 .6-.1 1.2-.1 1.8 0 2.8 2.2 5.1 5 5.1 1.4 0 2.7-.4 3.8-1.1 1.6-1 2.5-2.6 2.3-4.2-.2-.7-.7-1.4-1.3-2z"/></svg>
-              WhatsApp General
-            </button>
-          </div>
+                <Briefcase aria-hidden className="h-5 w-5 text-[#8fb0e8]" />
+                ¿Querés trabajar con nosotros?
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-8">
+            <div className="rounded-sm border border-white/10 bg-black/35 p-6 backdrop-blur-md sm:p-8">
+              {sent ? (
+                <div className="py-10 text-center">
+                  <Send
+                    aria-hidden
+                    className="mx-auto h-12 w-12 text-[#8fb0e8]"
+                  />
+                  <h2 className="mt-5 font-display text-2xl font-extrabold">
+                    Mensaje enviado
+                  </h2>
+                  <p className="mt-2 text-white/70">
+                    Gracias por contactarnos. Te responderemos a la brevedad.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="mt-6 text-sm font-semibold uppercase tracking-widest text-[#8fb0e8] hover:text-white"
+                  >
+                    Enviar otro mensaje
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit}>
+                  <fieldset>
+                    <legend className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/60">
+                      ¿Sobre qué querés consultar?
+                    </legend>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {tiposDeConsulta.map((option) => {
+                        const active = tipo === option.id;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => changeTipo(option.id)}
+                            className={`rounded-sm border-2 px-5 py-4 text-left transition-colors ${
+                              active
+                                ? "border-molca-blue bg-molca-blue/25"
+                                : "border-white/15 hover:border-white/40"
+                            }`}
+                          >
+                            <span className="block font-display text-lg font-extrabold">
+                              {option.title}
+                            </span>
+                            <span className="block text-sm text-white/65">
+                              {option.hint}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  <motion.div
+                    key={tipo}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="mt-7"
+                  >
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/60">
+                      {tipo === "constructora"
+                        ? "Tipo de obra (opcional)"
+                        : "Proyecto de interés (opcional)"}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {(tipo === "constructora" ? tiposDeObra : proyectos).map(
+                        (item) => (
+                          <Chip
+                            key={item}
+                            active={detalle === item}
+                            onClick={() =>
+                              setDetalle(detalle === item ? "" : item)
+                            }
+                          >
+                            {item}
+                          </Chip>
+                        ),
+                      )}
+                    </div>
+                  </motion.div>
+
+                  <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+                    <div className="md:col-span-2">
+                      <Field
+                        id="nombre"
+                        label="Nombre completo"
+                        type="text"
+                        value={formData.nombre}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <Field
+                      id="email"
+                      label="Email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                    <Field
+                      id="telefono"
+                      label="Teléfono (opcional)"
+                      type="tel"
+                      value={formData.telefono}
+                      onChange={handleChange}
+                    />
+                    <div className="md:col-span-2">
+                      <Field
+                        id="mensaje"
+                        label="Contanos qué necesitás"
+                        as="textarea"
+                        rows={4}
+                        value={formData.mensaje}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {error && (
+                    <p
+                      role="alert"
+                      className="mt-5 rounded-sm border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                    >
+                      {error}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="group mt-7 block w-full focus:outline-none disabled:opacity-60"
+                  >
+                    <span className="relative flex items-center justify-center overflow-hidden rounded-sm border-2 border-white bg-molca-dark/50 py-4 font-display text-xs font-extrabold uppercase tracking-[0.25em] transition duration-300 group-hover:border-molca-blue group-focus-visible:ring-4 group-focus-visible:ring-white sm:text-sm">
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 -translate-x-full bg-molca-blue transition-transform duration-500 ease-out group-hover:translate-x-0"
+                      />
+                      <span className="relative z-10">
+                        {sending ? "Enviando..." : "Enviar mensaje"}
+                      </span>
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contacto
+export default Contacto;

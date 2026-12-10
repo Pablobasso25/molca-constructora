@@ -16,7 +16,7 @@ export const Location = ({ customData, isProjectView = false }) => {
   const mapLink = customData?.linkUrl || defaultLink;
   const mapImage =
     customData?.mapImage ||
-    "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304674/plano_gral_predio_h567q1.png";
+    "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304674/plano_gral_predio_h567q1.png";
 
   const containerVariants = {
     hidden: { opacity: 0 },
