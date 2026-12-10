@@ -10,7 +10,7 @@ import { getImageUrl } from '../../landing/utils/cloudinary'
 
 // Foto de fondo del encabezado (la misma de Movimiento de suelos, en mayor resolución).
 const heroImage = getImageUrl(
-  'https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1800/v1780527196/MovimientoDeSuelos_saafnz.jpg',
+  'https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1800/MovimientoDeSuelos_saafnz.jpg',
 )
 
 // Mismos servicios (y fotos) que el Home: una sola fuente de datos.

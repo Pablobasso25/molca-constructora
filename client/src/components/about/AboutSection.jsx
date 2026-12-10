@@ -1,6 +1,10 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Reveal, RevealLine } from '../ui/Reveal'
+import { getImageUrl } from '../../landing/utils/cloudinary'
+
+// Isologo de MOLCA en blanco: marca de agua de las tarjetas.
+const isologoBlanco = getImageUrl('https://res.cloudinary.com/x5jf5vpw/image/upload/molca_iso1.png')
 
 const pillars = [
   {
@@ -66,12 +70,13 @@ const Pillar = ({ pillar, pillarIndex }) => {
       ref={pillarRef}
       className="relative overflow-hidden border border-white/15 bg-white/5 p-6 sm:p-8"
     >
-      <span
+      <img
+        src={isologoBlanco}
+        alt=""
         aria-hidden
-        className="pointer-events-none absolute -right-2 -top-4 select-none font-sans text-[9rem] font-black leading-none text-white/[0.04]"
-      >
-        {pillar.number}
-      </span>
+        loading="lazy"
+        className="pointer-events-none absolute right-4 top-4 w-32 select-none opacity-[0.07]"
+      />
       <span
         aria-hidden
         className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-molca-accent"
