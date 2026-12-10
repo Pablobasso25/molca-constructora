@@ -10,7 +10,7 @@ import { getImageUrl } from '../../landing/utils/cloudinary'
 
 // Foto de fondo: la de "Residencial" del Home, en mayor resolución.
 const heroImage = getImageUrl(
-  'https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1800/v1780527584/RESIDENCIAL_tr4rh9.jpg',
+  'https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1800/RESIDENCIAL_tr4rh9.jpg',
 )
 
 // Las tres formas de invertir, según el brochure de Desarrollos. Las fotos son las de las

@@ -52,9 +52,9 @@ const sections = {
   },
   right: {
     label: "Desarrollos",
-    kicker: "Emprendimientos para inversores",
+    kicker: "Proyectos para invertir con confianza",
     to: "/desarrollos",
-    title: ["EMPRENDIMIENTOS", "PARA", "INVERSORES"],
+    title: ["PROYECTOS PARA", "INVERTIR", "CON CONFIANZA"],
     text: "Desarrollos inmobiliarios en preventa y venta, pensados para crecer en el tiempo.",
     cta: "Ver obras",
     img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=70",
@@ -122,8 +122,24 @@ const BlockReveal = ({ children, ready, delay, skip }) => (
   </span>
 );
 
-const Panel = ({ side, split, overlay, tint, shade, splitOpacity, detailOpacity }) => {
+const Panel = ({
+  side,
+  split,
+  overlay,
+  tint,
+  shade,
+  splitOpacity,
+  detailOpacity,
+  wipe,
+  wipeText,
+}) => {
   const section = sections[side];
+  const reduceMotion = useReducedMotion();
+  // Barrido blanco atado al scroll, igual al de los titulares de la intro (BlockReveal).
+  const wipeX = useTransform(wipe, (value) => transform(value, [0, 0.5, 1], ["-101%", "0%", "101%"]));
+  const wipeTextOpacity = useTransform(wipe, (value) => (value >= 0.5 ? 1 : 0));
+  const paragraphX = useTransform(wipeText, (value) => transform(value, [0, 0.5, 1], ["-101%", "0%", "101%"]));
+  const paragraphOpacity = useTransform(wipeText, (value) => (value >= 0.5 ? 1 : 0));
   const isLeft = side === "left";
   const detailY = useMap(detailOpacity, [0, 1], [40, 0]);
   const splitEvents = useEvents(splitOpacity);
@@ -157,9 +173,12 @@ const Panel = ({ side, split, overlay, tint, shade, splitOpacity, detailOpacity 
             style={{ opacity: overlay }}
             className="absolute inset-0 bg-molca-dark"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-molca-dark/70 via-molca-dark/50 to-molca-dark/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-molca-dark/80 via-molca-dark/50 to-molca-dark/80" />
         </motion.div>
-        <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-black" />
+        <motion.div
+          style={{ opacity: shade }}
+          className="absolute inset-0 bg-black"
+        />
 
         <motion.div
           style={{
@@ -174,16 +193,32 @@ const Panel = ({ side, split, overlay, tint, shade, splitOpacity, detailOpacity 
             aria-label={`Entrar a ${section.label}`}
             className="group flex w-full flex-col items-center justify-center px-2 text-center focus:outline-none"
           >
-            <h2 className="font-display text-[4.2vw] font-extrabold uppercase tracking-[0.02em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.7)] sm:text-[3.9vw]">
-              {section.label}
+            <h2 className="font-display text-[4.2vw] font-extrabold uppercase tracking-[0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)] sm:text-[3.9vw]">
+              <span className="relative inline-block overflow-hidden px-2 pb-1 align-top">
+                <motion.span
+                  style={{ opacity: reduceMotion ? 1 : wipeTextOpacity }}
+                  className="block bg-gradient-to-r from-white from-60% to-[#3b6db4] bg-clip-text text-transparent"
+                >
+                  {section.label}
+                </motion.span>
+                {!reduceMotion && (
+                  <motion.span aria-hidden style={{ x: wipeX }} className="absolute inset-0 bg-white" />
+                )}
+              </span>
             </h2>
             <span
               aria-hidden
-              className="mt-3 h-1 w-12 bg-[var(--hero-accent)] transition-all duration-300 group-hover:w-28 sm:mt-5"
+              className="mt-3 h-1 w-12 bg-gradient-to-r from-molca-blue to-[#8fb0e8] transition-all duration-300 group-hover:w-28 sm:mt-5"
             />
-            <p className="mt-5 hidden max-w-sm text-base font-semibold uppercase leading-relaxed tracking-[0.16em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.85)] sm:block lg:text-lg">
+            {/* Franja azul marino que se desvanece hacia los costados, con filos azules arriba y abajo, para que el texto se lea sobre la foto. */}
+            <span className="relative mt-5 hidden max-w-md overflow-hidden sm:block">
+                          <motion.p style={{ opacity: reduceMotion ? 1 : paragraphOpacity }} className="block bg-gradient-to-r from-transparent via-black/70 to-transparent px-10 py-4 text-base font-semibold uppercase leading-relaxed tracking-[0.16em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.85)] lg:text-lg">
               {section.kicker}
-            </p>
+            </motion.p>
+              {!reduceMotion && (
+                <motion.span aria-hidden style={{ x: paragraphX }} className="absolute inset-0 bg-white" />
+              )}
+            </span>
           </Link>
         </motion.div>
 
@@ -212,7 +247,10 @@ const Panel = ({ side, split, overlay, tint, shade, splitOpacity, detailOpacity 
               {section.text}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-9">
-              <Link to={section.to} className="group inline-block focus:outline-none">
+              <Link
+                to={section.to}
+                className="group inline-block focus:outline-none"
+              >
                 <CtaPill>{section.cta}</CtaPill>
               </Link>
               {section.brochure && (
@@ -323,6 +361,14 @@ export const Hero = () => {
   const buttonFillColor = useTransform(tint, [0, 1], ["#3f3f46", "#3b6db4"]);
   const scrollHintOpacity = useMap(scrollProgress, [0.9, 0.97], [1, 0]);
 
+  // El barrido de cada título cruza al entrar a la vista dividida; el de Desarrollos va un poco después.
+  const wipeLeft = useMap(scrollProgress, [0.06, 0.14], [0, 1]);
+  const wipeRight = useMap(scrollProgress, [0.08, 0.16], [0, 1]);
+
+  // El párrafo cruza un instante después que su título.
+  const wipeLeftText = useMap(scrollProgress, [0.09, 0.17], [0, 1]);
+  const wipeRightText = useMap(scrollProgress, [0.11, 0.19], [0, 1]);
+
   const barOpacity = useMap(scrollProgress, [0.08, 0.16], [0, 1]);
   const fill1 = useMap(scrollProgress, [0.3, 0.62], [0, 1]);
   const fill2 = useMap(scrollProgress, [0.62, 1], [0, 1]);
@@ -336,7 +382,10 @@ export const Hero = () => {
   return (
     <motion.section
       ref={heroSectionRef}
-      style={{ "--hero-accent": accentColor, "--hero-button-fill": buttonFillColor }}
+      style={{
+        "--hero-accent": accentColor,
+        "--hero-button-fill": buttonFillColor,
+      }}
       className="relative h-[600vh] bg-molca-dark text-white"
     >
       <div className="sticky top-0 h-screen h-[100svh] w-full overflow-hidden">
@@ -348,6 +397,8 @@ export const Hero = () => {
           shade={shade}
           splitOpacity={labels}
           detailOpacity={leftDetail}
+          wipe={wipeLeft}
+          wipeText={wipeLeftText}
         />
         <Panel
           side="right"
@@ -357,6 +408,8 @@ export const Hero = () => {
           shade={shade}
           splitOpacity={labels}
           detailOpacity={rightDetail}
+          wipe={wipeRight}
+          wipeText={wipeRightText}
         />
 
         <motion.div
@@ -389,12 +442,18 @@ export const Hero = () => {
                   </div>
                 ))}
               </h1>
-              <motion.div {...rise(1.3)} className="mt-6 max-w-xl sm:mt-9 md:mt-14">
+              <motion.div
+                {...rise(1.3)}
+                className="mt-6 max-w-xl sm:mt-9 md:mt-14"
+              >
                 <p className="text-sm font-medium leading-[1.55] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.7)] sm:text-[17px] sm:leading-[1.65] md:text-lg">
                   {intro}
                 </p>
                 <p className="mt-5 flex items-center gap-4 sm:mt-8 text-xs font-extrabold uppercase tracking-[0.3em] text-white md:text-base">
-                  <span aria-hidden className="h-1 w-8 bg-[var(--hero-accent)]" />
+                  <span
+                    aria-hidden
+                    className="h-1 w-8 bg-[var(--hero-accent)]"
+                  />
                   Salta, Argentina
                 </p>
               </motion.div>
@@ -414,16 +473,23 @@ export const Hero = () => {
           style={{ opacity: scrollHintOpacity }}
           className="pointer-events-none absolute left-2.5 top-1/2 z-20 hidden -translate-y-1/2 sm:block lg:left-4"
         >
-          <motion.div {...rise(1.6)} className="flex flex-col items-center gap-3">
-            <span className="rotate-180 text-[11px] font-extrabold uppercase tracking-[0.4em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.9)] [writing-mode:vertical-rl]">
+          <motion.div
+            {...rise(1.6)}
+            className="flex flex-col items-center gap-3"
+          >
+            <span className="rotate-180 text-[20px] font-extrabold uppercase tracking-[0.4em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.9)] [writing-mode:vertical-rl]">
               Deslizá
             </span>
             <motion.span
-              animate={reduce ? undefined : { y: [0, 10, 0] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              animate={reduce ? undefined : { y: [0, 18, 0] }}
+              transition={{
+                duration: 1.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="text-[var(--hero-accent)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
             >
-              <ArrowDown strokeWidth={2.5} className="h-6 w-6" />
+              <ArrowDown strokeWidth={3.5} className="h-10 w-10" />
             </motion.span>
           </motion.div>
         </motion.div>
