@@ -5,39 +5,39 @@ const DuplexVentusBrochure = "/pdf/MOLCA-Desarrollos-Ventus.pdf";
 // Logo de tipología compartido con Casas del Río (duplicado a propósito
 // para que cada proyecto sea independiente y no importe de otro).
 const CRLOGOa = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886718/2plantas_u5al8x.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886718/2plantas_u5al8x.png",
 );
 
 // --- LLAMADAS A CLOUDINARY (Dúplex Ventus) ---
 const DL1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776726198/Dise%C3%B1o_sin_t%C3%ADtulo_26_d50hkq.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776726198/Dise%C3%B1o_sin_t%C3%ADtulo_26_d50hkq.png",
 );
 const DL2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011961/DL3_ujddvs.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011961/DL3_ujddvs.png",
 );
 const DL3 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011967/DL5_xxeevb.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011967/DL5_xxeevb.png",
 );
 const DL4 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011958/DL2_nhncaa.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011958/DL2_nhncaa.png",
 );
 const DL5 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776740142/Dise%C3%B1o_sin_t%C3%ADtulo_27_apk8f2.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776740142/Dise%C3%B1o_sin_t%C3%ADtulo_27_apk8f2.png",
 );
 const DL6 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304753/axo_planta_baja_ffacer.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304753/axo_planta_baja_ffacer.png",
 );
 const DL7 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304752/axo_planta_alta_am5ayd.png",
 );
 const DL8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1781202619/nuevoMapa_zljds7.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1781202619/nuevoMapa_zljds7.png",
 );
 const DLLogo = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886748/DL_duplex_evtuaz.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886748/DL_duplex_evtuaz.png",
 );
 const LogoDL = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1780517090/Ventus_co0ryo.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1780517090/Ventus_co0ryo.png",
 );
 
 export const ventusProject = {

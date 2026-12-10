@@ -5,58 +5,58 @@ const OsadiaBrochure = "/pdf/MOLCA-Desarrollos-Osadia.pdf";
 // --- IMÁGENES OSADÍA ---
 
 const OS1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/1_l9ohbp.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458698/1_l9ohbp.jpg",
 );
 const OS1_WIDE = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1920,h_1080/v1787458698/1_l9ohbp.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/c_fill,g_auto,w_1920,h_1080/1_l9ohbp.jpg",
 ); // Recorte panorámico 16:9 para el hero
 const OS1_CARD = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1440,h_680/v1787458698/1_l9ohbp.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/c_fill,g_auto,w_1440,h_680/1_l9ohbp.jpg",
 ); // Recorte ancho para la card del home
 const OS2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/2_ddpyfz.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458698/2_ddpyfz.jpg",
 );
 const OS3 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458700/osadia_plano_3x_ehswdv.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458700/osadia_plano_3x_ehswdv.png",
 );
 const OS4 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458704/axo_3x_gw7pbl.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458704/axo_3x_gw7pbl.png",
 );
 const OS5 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458713/4_fizu4g.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458713/4_fizu4g.png",
 );
 const OS6 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458713/8_gkajoe.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458713/8_gkajoe.png",
 );
 const OS7 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458698/mapa_rqznoa.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458698/mapa_rqznoa.png",
 );
 const OS8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458717/9_oaq9jw.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458717/9_oaq9jw.png",
 ); // ¿Por qué elegir Osadía?
 const OS9 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458714/5_dw7hnn.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458714/5_dw7hnn.png",
 ); // ¿Por qué elegir Osadía?
 const OS10 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458714/6_xcfbbc.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458714/6_xcfbbc.png",
 ); // ¿Por qué elegir Osadía?
 const OS11 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458712/7_upbvz9.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458712/7_upbvz9.png",
 ); // ¿Por qué elegir Osadía?
 const OS12 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/3_qjrkuh.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458697/3_qjrkuh.jpg",
 ); // ¿Por qué elegir Osadía?
 const OS_FRENTE = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/frente_3x_hibpfk.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458697/frente_3x_hibpfk.png",
 ); // ¿Por qué elegir Osadía?
 const OS_CORTE = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458697/corte_A-A_3x_x8n7ff.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458697/corte_A-A_3x_x8n7ff.png",
 ); // ¿Por qué elegir Osadía?
 const OS_CONTRAFRENTE = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458696/contrafrente_3x_ck0au4.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458696/contrafrente_3x_ck0au4.png",
 ); // ¿Por qué elegir Osadía?
 const OSLogo = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/e_colorize:30,co_white/v1787458698/osadia_isologo_3x_ibaqnk.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/e_colorize:30,co_white/osadia_isologo_3x_ibaqnk.png",
 );
 
 export const osadiaProject = {

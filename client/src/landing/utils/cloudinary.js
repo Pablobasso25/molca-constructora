@@ -1,5 +1,5 @@
 // Aquí debes pegar tu Cloud Name que copiaste del Dashboard
-const CLOUD_NAME = "da1hje3a1";
+const CLOUD_NAME = "x5jf5vpw";
 
 /**
  * Función para obtener la URL optimizada de Cloudinary
