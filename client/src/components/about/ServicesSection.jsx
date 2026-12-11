@@ -7,7 +7,7 @@ import LogoDesarrolladora from "../../assets/imgLogos/LogoDesarrolladora.jpeg";
 
 const cloudinary = (path) =>
   getImageUrl(
-    `https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_800/${path}`,
+    `https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_800/${path}`,
   );
 const unsplash = (id) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
@@ -24,13 +24,13 @@ export const areas = [
         title: "Movimiento de suelos",
         description:
           "Excavaciones, nivelaciones, rellenos, terraplenes, defensas, gaviones, canales, hormigones civiles.",
-        image: cloudinary("v1780527196/MovimientoDeSuelos_saafnz.jpg"),
+        image: cloudinary("MovimientoDeSuelos_saafnz.jpg"),
       },
       {
         title: "Hormigones",
         description:
           "Encofrados, armaduras y hormigonado de cualquier tipo de elemento y calidad de hormigón.",
-        image: cloudinary("v1780527150/hormigonado_oiljcc.jpg"),
+        image: cloudinary("hormigonado_oiljcc.jpg"),
       },
       {
         title: "Arquitectura",
@@ -62,19 +62,19 @@ export const areas = [
         title: "Proyectos en pozo",
         description:
           "Inversión accesible con alta valorización. Financiación y opciones de pago disponibles.",
-        image: cloudinary("v1780527445/PROYECTOSENPOZO_mvt4vb.jpg"),
+        image: cloudinary("PROYECTOSENPOZO_mvt4vb.jpg"),
       },
       {
         title: "Residencial",
         description:
           "Casas, dúplex y edificios en altura. Primera vivienda o inversión con respaldo constructivo propio.",
-        image: cloudinary("v1780527584/RESIDENCIAL_tr4rh9.jpg"),
+        image: cloudinary("RESIDENCIAL_tr4rh9.jpg"),
       },
       {
         title: "Comercial e industrial",
         description:
           "Infraestructura para empresas que buscan operar y crecer.",
-        image: cloudinary("v1780527099/COMERCIALEINDUSTRIAL_awyary.jpg"),
+        image: cloudinary("COMERCIALEINDUSTRIAL_awyary.jpg"),
       },
       {
         title: "Gestión integral",

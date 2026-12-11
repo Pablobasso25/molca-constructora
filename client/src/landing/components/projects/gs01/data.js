@@ -3,38 +3,38 @@ const Gs01Brochure = "/pdf/MOLCA-Desarrollos-GS01.pdf";
 
 // --- IMÁGENES GS01 (temporales, extraídas del brochure) ---
 const GS01_PORTADA = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458245/GS-01_FACHADA_003_bvhag9.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458245/GS-01_FACHADA_003_bvhag9.png",
 );
 const GS01_PORTADA_CARD = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1440,h_680/v1787458245/GS-01_FACHADA_003_bvhag9.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/c_fill,g_auto,w_1440,h_680/GS-01_FACHADA_003_bvhag9.png",
 ); // Recorte ancho para la card del home
 const GS01_PORTADA2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458246/GS-01_FACHADA_001_copia_undacr.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458246/GS-01_FACHADA_001_copia_undacr.png",
 );
 
 const GS01_PROYECTO = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458244/GS_01_SENITAL_01_copia_nhyzao.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458244/GS_01_SENITAL_01_copia_nhyzao.png",
 );
 const GS01_PLANTA = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458243/Recurso_28_3x_mcifjp.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458243/Recurso_28_3x_mcifjp.png",
 );
 const GS01_AXO_1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458245/GS-01_PLANTA3D_copia_vdlple.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458245/GS-01_PLANTA3D_copia_vdlple.png",
 );
 const GS01_AXO_2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458244/GS_01_AEREA_01_copia_anzuzi.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458244/GS_01_AEREA_01_copia_anzuzi.png",
 );
 const GS01_GALPON_1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458249/GS-01_INTERIOR_copia1_xfxk8y.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458249/GS-01_INTERIOR_copia1_xfxk8y.png",
 );
 const GS01_GALPON_2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458246/GS-01_INTERIOR_copia_psalkj.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458246/GS-01_INTERIOR_copia_psalkj.png",
 );
 const GS01_UBICACION = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458242/Recurso_26_3x_an9ild.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458242/Recurso_26_3x_an9ild.png",
 );
 const GS01_LOGO = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1787458242/Recurso_29_3x_fikg9d.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1787458242/Recurso_29_3x_fikg9d.png",
 );
 
 export const gs01Project = {

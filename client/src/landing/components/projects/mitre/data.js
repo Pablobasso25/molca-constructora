@@ -4,78 +4,78 @@ const EdificioMitreBrochure = "/pdf/MOLCA-Brochure Mitre.pdf";
 
 // --- LLAMADAS A CLOUDINARY (Edificio Mitre) ---
 const EM1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011810/FRENTE_teo0bk.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011810/FRENTE_teo0bk.jpg",
 );
 const EM2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011778/EM2_z6flsx.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011778/EM2_z6flsx.png",
 );
 const EM3 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011780/EM3_yrf62r.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011780/EM3_yrf62r.png",
 );
 const EM4 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011783/EM4_gdqohs.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011783/EM4_gdqohs.png",
 );
 const EM5 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011775/EM1_u62hdp.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011775/EM1_u62hdp.png",
 );
 const EM7 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/c_fill,g_auto,w_1920,h_1200/v1776744118/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/c_fill,g_auto,w_1920,h_1200/Dise%C3%B1o_sin_t%C3%ADtulo_28_nhiayo.png",
 );
 const EM8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777083425/EM6_h6hnx3.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777083425/EM6_h6hnx3.jpg",
 );
 
 // --- NUEVAS IMÁGENES EDIFICIO MITRE ---
 
 const EM9 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304826/PB_kruvax.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304826/PB_kruvax.png",
 );
 const EM10 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304824/TERRAZA_yxzenn.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304824/TERRAZA_yxzenn.png",
 );
 const EM11 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085907/A_mmdc0s.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777085907/A_mmdc0s.png",
 );
 const EM12 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777085951/AXO_A_g2iaky.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777085951/AXO_A_g2iaky.png",
 );
 const EM13 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777171909/EM5_absytx.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777171909/EM5_absytx.jpg",
 );
 const EM14 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304818/B_c7vit3.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304818/B_c7vit3.png",
 );
 const EM15 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304820/C_fvfqjj.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304820/C_fvfqjj.png",
 );
 const EM16 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304846/AXO_C_g9mayt.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304846/AXO_C_g9mayt.png",
 );
 const EM17 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304821/D_vuwfri.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304821/D_vuwfri.png",
 );
 const EM18 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304844/AXO_D_jy3mqe.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304844/AXO_D_jy3mqe.png",
 );
 const EM19 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777172687/INT_DPTO3_2_p6ohpw.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777172687/INT_DPTO3_2_p6ohpw.jpg",
 );
 const EM20 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304823/E_ikbfij.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304823/E_ikbfij.png",
 );
 const EM21 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776304847/AXO_E_lbl0kt.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776304847/AXO_E_lbl0kt.png",
 );
 const EM22 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777847018/Dise%C3%B1o_sin_t%C3%ADtulo_2_zh5eph.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777847018/Dise%C3%B1o_sin_t%C3%ADtulo_2_zh5eph.png",
 );
 
 // --- LOGOS DE TIPOLOGÍAS Y FOTOS PARA TARJETA AZUL (Mitre) ---
 const EMLOGO = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776976112/M_edificio_zobwdw.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776976112/M_edificio_zobwdw.png",
 );
 const LogoEM = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776011868/LOGO1_o7sjkz.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776011868/LOGO1_o7sjkz.png",
 );
 
 export const mitreProject = {

@@ -9,3 +9,4 @@ Thumbs.db
 AGENT.md 
 BACKEND.md
 PUBLICACION.md
+.env.local

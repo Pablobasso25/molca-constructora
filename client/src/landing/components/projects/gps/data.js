@@ -3,67 +3,67 @@ const GpsBrochure = "/pdf/MOLCA_GPS.pdf";
 
 // --- IMÁGENES GPS (GREEN PARK STORAGE) ---
 const GPS1 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-9-_1_t53dv4.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-9-_1_t53dv4.jpg",
 ); // Portada Principal
 const GPS2 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/GPS-10-_1_vmf9mt.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/GPS-10-_1_vmf9mt.jpg",
 ); // Masterplan
 const GPS3 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/GPS-6-_1_w4v4bi.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/GPS-6-_1_w4v4bi.jpg",
 ); // Galpón / Interior
 const GPS4 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-3-_1_om3hbh.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-3-_1_om3hbh.jpg",
 ); // Detalle / Servicio
 const GPS5 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-9-_1_t53dv4.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-9-_1_t53dv4.jpg",
 ); // Logo de GPS
 const GPS6 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
 ); // Mapa de GPS
 const GPS7 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-2-_1_yadssx.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-2-_1_yadssx.jpg",
 ); // Mapa de GPS
 const GPS8 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1777491986/Recurso_3_2x_oxhvov.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777491986/Recurso_3_2x_oxhvov.png",
 ); // Mapa de GPS
 const GPS9 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_7_fuf7kn.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886609/Recurso_7_fuf7kn.png",
 );
 const GPS10 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_6_wcelka.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/Recurso_6_wcelka.png",
 );
 const GPS11 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_4_vmzvcd.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/Recurso_4_vmzvcd.png",
 );
 const GPS12 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_5_c70l0j.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/Recurso_5_c70l0j.png",
 );
 const GPS_ICON_PNG = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886609/Recurso_39_2x_ovcgn4.png",
 ); // Loguito PNG temporal
 const GPS_ubicacion = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/Recurso_3_vugzys.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/Recurso_3_vugzys.png",
 );
 const GPS13 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886608/GPS-7-_1_driehd.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886608/GPS-7-_1_driehd.jpg",
 );
 const GPS14 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886609/Recurso_8_vpiage.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886609/Recurso_8_vpiage.png",
 );
 const GPS15 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1776886607/GPS-1-_1_pho5rt.jpg",
 );
 const GPS16 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122577/eliminar_cartel_2K_202605041304_f4ncly.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1778122577/eliminar_cartel_2K_202605041304_f4ncly.jpg",
 );
 const GPS17 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122703/04-cargo.jpg_xkua13.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1778122703/04-cargo.jpg_xkua13.jpg",
 );
 const GPS18 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778122800/surveillance-camera-on-corner-of-industrial-buildi-2026-03-25-01-34-55-utc.jpg_h3negi.jpg",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1778122800/surveillance-camera-on-corner-of-industrial-buildi-2026-03-25-01-34-55-utc.jpg_h3negi.jpg",
 );
 const GPS19 = getImageUrl(
-  "https://res.cloudinary.com/da1hje3a1/image/upload/v1778123179/Recurso_ylayrb.png",
+  "https://res.cloudinary.com/x5jf5vpw/image/upload/v1778123179/Recurso_ylayrb.png",
 );
 const GPS20 = getImageUrl("");
 
@@ -213,31 +213,31 @@ export const gpsProject = {
       num: 1,
       label: "Locales Comerciales",
       color: "#cb3f4d",
-      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E1_sfecb8.png",
+      icon: "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777660662/E1_sfecb8.png",
     },
     {
       num: 2,
       label: "Depósitos Triángulo Central",
       color: "#715f5f",
-      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E2_khhwrl.png",
+      icon: "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777660662/E2_khhwrl.png",
     },
     {
       num: 3,
       label: "Depósitos Ala Sur",
       color: "#E67E22",
-      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E3_pttdvx.png",
+      icon: "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777660662/E3_pttdvx.png",
     },
     {
       num: 4,
       label: "Depósitos Ala Norte",
       color: "#F1C40F",
-      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E4_gb319p.png",
+      icon: "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777660662/E4_gb319p.png",
     },
     {
       num: 5,
       label: "Planta Libre",
       color: "#62746a",
-      icon: "https://res.cloudinary.com/da1hje3a1/image/upload/v1777660662/E5_qd3ff4.png",
+      icon: "https://res.cloudinary.com/x5jf5vpw/image/upload/v1777660662/E5_qd3ff4.png",
     },
   ],
 

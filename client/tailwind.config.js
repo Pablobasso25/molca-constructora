@@ -28,8 +28,13 @@ export default {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'arrow-nudge': 'arrowNudge 1.4s ease-in-out infinite',
         'slide-up': 'slideUp 0.5s ease-out',
+        'border-spin': 'borderSpin 4s linear infinite',
       },
       keyframes: {
+        borderSpin: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
         arrowNudge: {
           '0%, 100%': { transform: 'translateX(0)' },
           '50%': { transform: 'translateX(8px)' },

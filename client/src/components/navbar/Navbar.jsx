@@ -8,6 +8,7 @@ const links = [
   { to: '/constructora', label: 'Constructora' },
   { to: '/desarrollos', label: 'Desarrollos' },
   { to: '/#nosotros', label: 'Nosotros' },
+  { to: '/trabaja-con-nosotros', label: 'Trabajá con nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
 const desktopLinks = links.filter((link) => link.to !== '/contacto')
@@ -49,9 +50,9 @@ export const Navbar = () => {
   // transparente sobre las imágenes; después (y en el resto de páginas) tiene fondo sólido.
   const inHero = isHome && scrollY < viewportHeight * 6 - 80
   // Constructora y Desarrollos abren con una foto a pantalla completa: el menú es translúcido en toda la página.
-  const translucent = pathname === '/constructora' || pathname === '/desarrollos'
+  const translucent = ['/constructora', '/desarrollos', '/contacto', '/trabaja-con-nosotros'].includes(pathname)
   const onPhotoHero = translucent
-  const onImage = inHero || onPhotoHero || open
+  const onImage = inHero || onPhotoHero || isHome || open
   const hideBrand = inHero && scrollY < viewportHeight * 0.3 && !open
 
   const tone = onImage ? 'text-white' : 'text-molca-dark'
@@ -64,7 +65,9 @@ export const Navbar = () => {
         : 'bg-black/45 backdrop-blur-md'
       : inHero
         ? 'bg-gradient-to-b from-black/60 to-transparent'
-        : 'bg-white/90 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md'
+        : isHome
+          ? 'bg-black/80 shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md'
+          : 'bg-white/90 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md'
 
   const linkBase = 'relative py-1 text-[12px] font-semibold uppercase tracking-widest transition-opacity'
   const pill = onImage

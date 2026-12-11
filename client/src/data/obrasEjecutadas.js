@@ -10,7 +10,7 @@ export const obrasEjecutadas = [
     info: "Obra Nueva",
     area: "2.200 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1776716571/IMG_4855_copia_1_kopdt6.jpg",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/IMG_4855_copia_1_kopdt6.jpg",
     ),
   },
   {
@@ -21,7 +21,7 @@ export const obrasEjecutadas = [
     info: "Remodelación",
     area: "10.300 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1784745123/aerop_fasvd5.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/v1784745123/aerop_fasvd5.png",
     ),
   },
   {
@@ -32,7 +32,7 @@ export const obrasEjecutadas = [
     info: "Obra Nueva",
     area: "1.200 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/MACRO_rtpozs.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/MACRO_rtpozs.png",
     ),
   },
   {
@@ -43,7 +43,7 @@ export const obrasEjecutadas = [
     category: "Universidad",
     area: "3.112 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/UCASAL_qswigs.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/UCASAL_qswigs.png",
     ),
   },
   {
@@ -54,7 +54,7 @@ export const obrasEjecutadas = [
     info: "Remodelación Total - Obra Nueva",
     area: "8.000 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994475/ypf_nsj1if.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/ypf_nsj1if.png",
     ),
   },
   {
@@ -64,7 +64,7 @@ export const obrasEjecutadas = [
     category: "",
     info: "Edificio de Seguridad, Oficina de Topografía, Oficina de RRHH, Edificio de Camiones y Oficinas modulares.",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/LMA_Ganfeng_Lithium_dpycgx.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/LMA_Ganfeng_Lithium_dpycgx.png",
     ),
   },
   {
@@ -75,7 +75,7 @@ export const obrasEjecutadas = [
     info: "Obra Nueva",
     area: "6.500 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994474/vea_rqwbc0.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/vea_rqwbc0.png",
     ),
   },
   {
@@ -86,7 +86,7 @@ export const obrasEjecutadas = [
     info: "Remodelacion Total",
     area: "1.000 m²",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/ICBC_babwky.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/ICBC_babwky.png",
     ),
   },
   {
@@ -96,7 +96,7 @@ export const obrasEjecutadas = [
     category: "Social",
     info: "Red Contra Incendio (RCI)",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1777994473/petroandiina_owekrz.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/petroandiina_owekrz.png",
     ),
   },
   {
@@ -106,7 +106,7 @@ export const obrasEjecutadas = [
     category: "",
     info: "",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518953/Casa_Gerala.jpg_ktx07v.jpg",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/Casa_Gerala.jpg_ktx07v.jpg",
     ),
   },
   {
@@ -116,7 +116,7 @@ export const obrasEjecutadas = [
     category: "",
     info: "",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/v1790104785/Casa_en_Cafayate.jpg_1_vamzp2.jpg",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/v1790104785/Casa_en_Cafayate.jpg_1_vamzp2.jpg",
     ),
   },
   {
@@ -126,7 +126,7 @@ export const obrasEjecutadas = [
     category: "",
     info: "",
     imagen: getImageUrl(
-      "https://res.cloudinary.com/da1hje3a1/image/upload/c_scale,w_1200/v1780518995/consultorios_Zeman-Bardeci__ywguas.png",
+      "https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_1200/consultorios_Zeman-Bardeci__ywguas.png",
     ),
   },
 ];

@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import Constructora from './pages/Constructora'
 import Desarrollos from './pages/Desarrollos'
 import Contacto from './pages/Contacto'
+import TrabajaConNosotros from './pages/TrabajaConNosotros'
 import ProyectoDetalle from './pages/ProyectoDetalle'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminLogin from './pages/AdminLogin'
@@ -45,6 +46,7 @@ export const App = () => {
             <Route path="/desarrollos" element={<Desarrollos />} />
             <Route path="/nosotros" element={<Navigate to="/#nosotros" replace />} />
             <Route path="/contacto" element={<Contacto />} />
+            <Route path="/trabaja-con-nosotros" element={<TrabajaConNosotros />} />
             <Route path="/proyecto/:id" element={<ProyectoDetalle />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
