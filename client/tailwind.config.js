@@ -21,7 +21,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
-        display: ['Montserrat', 'Inter', 'sans-serif'],
+        display: ['Inter', 'sans-serif'],
       },
       animation: {
         'scroll-line': 'scrollLine 2s ease-in-out infinite',

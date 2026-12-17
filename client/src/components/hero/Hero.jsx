@@ -243,7 +243,7 @@ const Panel = ({
                 </span>
               ))}
             </h2>
-            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white sm:mt-6 sm:text-xl">
+            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white sm:mt-6 sm:text-lg">
               {section.text}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-9">
@@ -446,7 +446,7 @@ export const Hero = () => {
                 {...rise(1.3)}
                 className="mt-6 max-w-xl sm:mt-9 md:mt-14"
               >
-                <p className="text-sm font-medium leading-[1.55] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.7)] sm:text-[17px] sm:leading-[1.65] md:text-lg">
+                <p className="text-sm font-medium leading-[1.55] text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.7)] sm:text-lg sm:leading-[1.65]">
                   {intro}
                 </p>
                 <p className="mt-5 flex items-center gap-4 sm:mt-8 text-xs font-extrabold uppercase tracking-[0.3em] text-white md:text-base">
