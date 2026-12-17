@@ -28,8 +28,8 @@ const ProjectCard = ({ project, number, isOpen, onOpen }) => (
           />
         </a>
         <div className="flex flex-1 flex-col pt-7">
-          <h3 className="mb-4 text-2xl font-bold leading-none tracking-tight text-black">{project.titulo}</h3>
-          <p className="mb-3 text-base font-medium leading-relaxed text-slate-700">{project.descripcion}</p>
+          <h3 className="mb-4 text-2xl font-bold leading-none tracking-tight text-black lg:truncate">{project.titulo}</h3>
+          <p className="mb-3 text-base font-medium leading-relaxed text-slate-700 lg:line-clamp-4 lg:min-h-[6.5rem]">{project.descripcion}</p>
           <a href={`/desarrollos/${project.slug}`} className="group inline-block self-start focus:outline-none">
             <CtaPill variant="onLight">Ver más</CtaPill>
           </a>
