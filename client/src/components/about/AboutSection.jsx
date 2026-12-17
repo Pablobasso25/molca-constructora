@@ -3,30 +3,33 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { Reveal, RevealLine } from '../ui/Reveal'
 import { getImageUrl } from '../../landing/utils/cloudinary'
 
-// Isologo de MOLCA en blanco: marca de agua de las tarjetas.
-const isologoBlanco = getImageUrl('https://res.cloudinary.com/x5jf5vpw/image/upload/molca_iso1.png')
+const photo = (name) => getImageUrl(`https://res.cloudinary.com/x5jf5vpw/image/upload/c_scale,w_800/${name}`)
 
 const pillars = [
   {
     number: '01',
+    image: photo('MovimientoDeSuelos_saafnz.jpg'),
     title: 'Compromiso',
     description:
       'Cumplimos con lo que prometemos. Plazos, calidad y transparencia en cada etapa del proceso son nuestra marca registrada. No hay obra en la que no estemos presentes de principio a fin.',
   },
   {
     number: '02',
+    image: photo('hormigonado_oiljcc.jpg'),
     title: 'Calidad constructiva',
     description:
       'Materiales seleccionados, procesos auditados bajo norma ISO 9001 y entrega que supera expectativas. Carpintería DVH, porcelanato, granito, artefactos de primera linea: sin atajos.',
   },
   {
     number: '03',
+    image: photo('PROYECTOSENPOZO_mvt4vb.jpg'),
     title: 'Visión de desarrollo',
     description:
       'No construimos solo metros cuadrados. Desarrollamos proyectos con propuesta de valor clara, retorno sostenible y una experiencia auténtica para quienes eligen vivir o invertir en MOLCA.',
   },
   {
     number: '04',
+    image: photo('COMERCIALEINDUSTRIAL_awyary.jpg'),
     title: 'Presencia nacional',
     description:
       'Nuestra huella se extiende desde el norte hasta el centro del país. En cada provincia dejamos algo más que obras: dejamos compromiso, conocimiento del territorio y una forma responsable de hacer.',
@@ -58,6 +61,7 @@ const ScrollGradientText = ({ children }) => {
   )
 }
 
+// Columna con foto, número y texto. Las líneas entre columnas las comparten (ver la grilla en PillarsBand).
 const Pillar = ({ pillar, pillarIndex }) => {
   const pillarRef = useRef(null)
   const reduceMotion = useReducedMotion()
@@ -66,42 +70,28 @@ const Pillar = ({ pillar, pillarIndex }) => {
   const numberY = useTransform(scrollYProgress, [0, 1], [48, 0])
 
   return (
-    <div
-      ref={pillarRef}
-      className="relative overflow-hidden border border-white/15 bg-white/5 p-6 sm:p-8"
-    >
-      <img
-        src={isologoBlanco}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        className="pointer-events-none absolute right-4 top-4 w-32 select-none opacity-[0.07]"
-      />
-      <span
-        aria-hidden
-        className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-molca-accent"
-      />
+    <li ref={pillarRef} className="relative overflow-hidden border-b border-r border-white/15 bg-white/5 p-3 md:p-5">
+      <span aria-hidden className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-molca-accent" />
       <div className="relative z-10">
-        <div className="h-1 w-full bg-white/15">
+        <img src={pillar.image} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+        <div className="mt-6 h-1 w-full bg-white/15">
           <motion.div
             className="h-1 origin-left bg-molca-accent"
             style={{ scaleX: reduceMotion ? 1 : lineScale }}
           />
         </div>
         <motion.p
-          className="mt-6 font-sans text-6xl font-extrabold leading-none text-molca-accent"
+          className="mt-6 text-5xl font-extrabold leading-none text-molca-accent lg:text-7xl"
           style={{ y: reduceMotion ? 0 : numberY }}
         >
           {pillar.number}
         </motion.p>
         <Reveal delay={pillarIndex * 0.1}>
-          <h3 className="mt-6 text-sm font-extrabold uppercase tracking-widest text-white">{pillar.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            {pillar.description}
-          </p>
+          <h3 className="mt-6 text-xl font-bold leading-snug text-white">{pillar.title}</h3>
+          <p className="mt-3 text-base font-medium leading-relaxed text-slate-300">{pillar.description}</p>
         </Reveal>
       </div>
-    </div>
+    </li>
   )
 }
 
@@ -118,12 +108,12 @@ const PillarsBand = () => {
       className="bg-molca-dark py-24"
       style={{ clipPath: reduceMotion ? 'none' : clipPath }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto px-4 sm:px-6 lg:w-[90vw] lg:px-0">
+        <ul className="grid grid-cols-1 border-l border-t border-white/15 lg:grid-cols-4">
           {pillars.map((pillar, pillarIndex) => (
             <Pillar key={pillar.number} pillar={pillar} pillarIndex={pillarIndex} />
           ))}
-        </div>
+        </ul>
       </div>
     </motion.div>
   )
@@ -191,7 +181,7 @@ const SectionHeader = ({ kicker, titleLines, text }) => {
           </h2>
         </div>
         <Reveal delay={0.7}>
-          <p className="max-w-xl text-base leading-relaxed text-slate-600 lg:ml-auto">{text}</p>
+          <p className="max-w-xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg lg:ml-auto">{text}</p>
         </Reveal>
       </div>
       <div className="mt-10">
